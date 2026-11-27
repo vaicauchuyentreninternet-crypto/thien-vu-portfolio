@@ -63,8 +63,261 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
 #xl-skip:focus-visible{transform:translateY(0);outline:2px solid #c9a24b;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#xl-skip{transition:none}}
 </style>
+
+<style id="tv-liquid-pages">
+:root{--tv-ruby:#A00024;--tv-champagne:#E7C27D;--tv-cream:#F5E8D0}
+/* The previous baseline intentionally disabled the boot layer; restore the index(4) intro. */
+#system-boot.system-boot{display:grid!important}
+body.booting{overflow:hidden!important}
+body.booting #xl-chapter-label{opacity:0!important;visibility:hidden!important}
+.tv-page[hidden]{display:none!important}
+.tv-page{position:relative;min-height:100vh;isolation:isolate}
+.tv-page-intro{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(340px,44vw,540px);padding:clamp(34px,5vw,68px) 0 24px;background:radial-gradient(circle at 78% 48%,rgba(231,194,125,.12),transparent 24%),linear-gradient(135deg,rgba(122,0,25,.035),transparent 56%),var(--bg);border-bottom:1px solid var(--line)}
+.tv-page-intro:before{content:"";position:absolute;inset:0;z-index:0;opacity:.32;background-image:linear-gradient(rgba(122,0,25,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(122,0,25,.045) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(110deg,transparent 8%,#000 70%,transparent 100%);pointer-events:none}
+.tv-page-intro-top,.tv-page-intro-bottom{width:min(calc(100% - 56px),1240px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font:10px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+.tv-page-intro-top{position:relative;z-index:1;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tv-page-intro-main{position:relative;z-index:1;width:min(calc(100% - 56px),1240px);min-height:clamp(230px,29vw,360px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.46fr);align-items:center;gap:24px;position:relative}
+.tv-page-intro-copy{position:relative;z-index:2;padding:24px 0}
+.tv-page-intro-kicker{margin-bottom:18px;color:var(--accent);font:10px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.tv-page-intro h1{margin:0;color:var(--accent);font-family:var(--type-display,Inter,"Helvetica Neue",Arial,sans-serif);font-size:clamp(58px,9.1vw,132px);font-weight:500;line-height:.9;letter-spacing:-.075em;max-width:12ch;position:relative;z-index:2}
+.tv-page-intro h1 .tv-intro-dot{color:var(--tv-champagne)}
+.tv-page-intro p{margin:22px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.35vw,18px);line-height:1.7;position:relative;z-index:2}
+.tv-page-intro-bottom{position:relative;z-index:1;padding-top:15px;border-top:1px solid var(--line)}
+.tv-intro-mark{justify-self:center;align-self:center;position:relative;width:clamp(150px,20vw,270px);aspect-ratio:1;border:1px solid rgba(122,0,25,.2);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(231,194,125,.18),rgba(122,0,25,.025) 56%,transparent 70%);box-shadow:inset 0 0 0 12px rgba(122,0,25,.018),0 22px 60px rgba(31,25,27,.045)}
+.tv-intro-mark:before,.tv-intro-mark:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.tv-intro-mark:before{inset:12%;border:1px dashed rgba(160,0,36,.28);animation:tvMarkRotate 28s linear infinite}
+.tv-intro-mark:after{inset:28%;border:1px solid rgba(231,194,125,.75);box-shadow:0 0 35px rgba(231,194,125,.22)}
+.tv-intro-mark span{position:relative;z-index:1;color:var(--accent);font:500 clamp(26px,4vw,48px)/1 Inter,Arial,sans-serif;letter-spacing:-.08em}
+.tv-page-work .tv-intro-mark{border-radius:20%;transform:rotate(45deg)}
+.tv-page-work .tv-intro-mark span{transform:rotate(-45deg)}
+.tv-page-experience .tv-intro-mark{border-radius:46% 54% 42% 58%}
+.tv-page-direction .tv-intro-mark:before{inset:8%;border-style:solid;transform:rotate(28deg) scaleX(.72)}
+.tv-page-contact .tv-intro-mark{border-radius:18%;transform:rotate(12deg)}
+.tv-page-contact .tv-intro-mark span{transform:rotate(-12deg)}
+.tv-page.tv-enter .tv-page-intro-top{animation:tvIntroRise .62s .04s var(--ease) both}
+.tv-page.tv-enter .tv-page-intro-kicker{animation:tvIntroRise .68s .08s var(--ease) both}
+.tv-page.tv-enter .tv-page-intro h1{animation:tvIntroTitle .82s .12s var(--ease) both}
+.tv-page.tv-enter .tv-page-intro p{animation:tvIntroRise .7s .22s var(--ease) both}
+.tv-page.tv-enter .tv-intro-mark{animation:tvIntroMark .95s .12s var(--ease) both}
+.tv-page.tv-enter .tv-page-intro-bottom{animation:tvIntroRise .62s .28s var(--ease) both}
+.tv-page-home.tv-enter .hero .eyebrow{animation:tvIntroRise .65s .08s var(--ease) both}
+.tv-page-home.tv-enter .hero h1{animation:tvIntroTitle .8s .12s var(--ease) both}
+.tv-page-transition{position:fixed;inset:0;z-index:490;pointer-events:none;visibility:hidden;overflow:hidden;display:grid;place-items:center;color:var(--bg)}
+.tv-page-transition.is-active{visibility:visible}
+.tv-page-transition-panel{position:absolute;inset:0;background:var(--accent);transform:translateY(100%)}
+.tv-page-transition.is-active .tv-page-transition-panel{animation:tvPageWipe .86s cubic-bezier(.7,0,.24,1) both}
+.tv-page-transition-label{position:relative;z-index:1;max-width:94vw;text-align:center;font:500 clamp(38px,11vw,150px)/.98 var(--type-display,Inter,"Helvetica Neue",Arial,sans-serif);letter-spacing:-.075em;opacity:0;overflow-wrap:anywhere}
+.tv-page-transition.is-active .tv-page-transition-label{animation:tvPageLabel .86s ease both}
+.tv-page-transition-label span{color:var(--tv-champagne)}
+@keyframes tvPageWipe{0%{transform:translateY(100%)}43%,57%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+@keyframes tvPageLabel{0%,25%{opacity:0;transform:translateY(24px)}43%,57%{opacity:1;transform:none}85%,100%{opacity:0;transform:translateY(-26px)}}
+@keyframes tvIntroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tvIntroTitle{from{opacity:0;transform:translateY(38px) scale(.975);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tvIntroMark{from{opacity:0;translate:0 18px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@keyframes tvMarkRotate{to{transform:rotate(360deg)}}
+/* Van Anh Liquid-inspired ink field, recolored to the existing Thien Vu brand palette. */
+.ink-word{display:inline;position:relative;max-width:100%;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;background:none;transition:none!important}
+[data-ink]{-webkit-tap-highlight-color:transparent}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ [data-ink].liquid-live .ink-word{background-image:var(--liquid-field,linear-gradient(transparent,transparent));background-color:var(--liquid-base);background-size:var(--liquid-width) var(--liquid-height);background-position:var(--liquid-offset-x,0px) var(--liquid-offset-y,0px);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+}
+:is(h1,h2,h3)[data-ink]{touch-action:pan-y pinch-zoom}
+.tv-page-status{position:fixed;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:980px){.tv-page-intro-main{grid-template-columns:minmax(0,1fr) 190px}.tv-intro-mark{width:170px}}
+@media(max-width:720px){
+ .tv-page-intro{min-height:330px;padding:28px 0 18px}
+ .tv-page-intro-top,.tv-page-intro-bottom,.tv-page-intro-main{width:calc(100% - 32px)}
+ .tv-page-intro-top,.tv-page-intro-bottom{font-size:8px;letter-spacing:.075em;gap:10px}
+ .tv-page-intro-top span:last-child,.tv-page-intro-bottom span:last-child{text-align:right}
+ .tv-page-intro-main{min-height:245px;display:block}
+ .tv-page-intro-copy{padding:34px 0 26px;max-width:100%;position:relative;z-index:2}
+ .tv-page-intro-kicker{font-size:9px;margin-bottom:14px}
+ .tv-page-intro h1{font-size:clamp(46px,13.5vw,76px);line-height:.94;max-width:100%;letter-spacing:-.07em}
+ .tv-page-intro p{font-size:14px;line-height:1.6;margin-top:17px;max-width:34ch}
+ .tv-intro-mark{position:absolute;right:2px;top:25px;width:112px;opacity:.42;z-index:0}
+ .tv-page-work .tv-intro-mark,.tv-page-contact .tv-intro-mark{right:0}
+ .tv-page-transition-label{font-size:clamp(38px,12vw,74px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .tv-page-transition,.tv-page-transition-panel,.tv-page-transition-label{animation:none!important;transition:none!important}
+ .tv-page.tv-enter .tv-page-intro-top,.tv-page.tv-enter .tv-page-intro-kicker,.tv-page.tv-enter .tv-page-intro h1,.tv-page.tv-enter .tv-page-intro p,.tv-page.tv-enter .tv-intro-mark,.tv-page.tv-enter .tv-page-intro-bottom{animation:none!important}
+ .tv-intro-mark:before{animation:none!important}
+}
+</style>
+
+<style id="tv-companion-liquid-v2">
+:root{--tv-ruby:#A00024;--tv-champagne:#E7C27D;--tv-cream:#F5E8D0}
+/* The old number-ring badge is replaced by one real-time, shared 3D companion. */
+.tv-intro-mark{display:none!important}
+.tv-page-intro-main{grid-template-columns:minmax(0,1fr) minmax(230px,.48fr)}
+.tv-bot-stage-intro{height:clamp(240px,28vw,340px);min-height:240px;max-width:330px}
+.tv-bot-stage{position:relative;isolation:isolate;display:block;min-width:0;overflow:visible;align-self:center;justify-self:center;width:100%;height:100%;min-height:190px;touch-action:pan-y;--bot-glow:rgba(160,0,36,.12)}
+.tv-bot-stage:before{content:"";position:absolute;inset:10% 4% 4%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,rgba(231,194,125,.34),rgba(160,0,36,.07) 48%,transparent 73%);filter:blur(13px);pointer-events:none;transition:opacity .4s ease,transform .5s ease}
+.tv-bot-stage:after{content:"";position:absolute;inset:11% 8% 8%;z-index:-1;border:1px solid rgba(122,0,25,.13);border-radius:50%;transform:rotate(-18deg) scaleX(.82);pointer-events:none;transition:transform .65s var(--ease),border-color .45s ease}
+.tv-bot-stage.is-attentive:before{transform:scale(1.08);opacity:1}
+.tv-bot-stage.is-attentive:after{transform:rotate(8deg) scaleX(.9);border-color:rgba(160,0,36,.28)}
+.tv-bot-canvas,.tv-bot-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;z-index:1;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 18px 22px rgba(56,13,25,.12))}
+.tv-bot-canvas:active{cursor:grabbing}
+.tv-bot-fallback{padding:3%;pointer-events:auto}
+.tv-bot-stage-overline{position:absolute;left:10px;right:10px;top:5px;z-index:3;display:flex;align-items:center;gap:7px;color:var(--muted);font:9px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+.tv-bot-stage-overline i{width:6px;height:6px;border-radius:50%;background:#5c8d77;box-shadow:0 0 0 4px rgba(92,141,119,.12);animation:tvBotPulse 2.2s ease-in-out infinite}
+.tv-bot-stage-overline b{margin-left:auto;font-weight:500;color:var(--accent);opacity:.72}
+.tv-bot-stage-cue{position:absolute;left:10px;bottom:7px;z-index:3;color:var(--muted);font:8px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.085em;pointer-events:none;opacity:.78}
+.tv-bot-talk{position:absolute;right:8px;bottom:3px;z-index:5;padding:7px 10px;border:1px solid rgba(122,0,25,.18);border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(9px);color:var(--accent);font:9px/1 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;cursor:pointer;transition:transform .25s var(--ease),background .25s ease,border-color .25s ease}
+.tv-bot-talk:hover,.tv-bot-stage.is-speaking .tv-bot-talk{transform:translateY(-2px);background:#fff;border-color:rgba(160,0,36,.4)}
+.tv-bot-speech{position:absolute;right:-8px;top:34px;z-index:8;width:min(190px,82%);padding:14px 15px 13px;border:1px solid rgba(122,0,25,.16);border-radius:15px 15px 4px 15px;background:rgba(255,255,255,.94);box-shadow:0 18px 42px rgba(31,25,27,.12);backdrop-filter:blur(14px);animation:tvBotSpeechIn .28s var(--ease) both}
+.tv-bot-speech[hidden]{display:none!important}
+.tv-bot-speech:after{content:"";position:absolute;right:18px;bottom:-7px;width:13px;height:13px;background:rgba(255,255,255,.94);border-right:1px solid rgba(122,0,25,.16);border-bottom:1px solid rgba(122,0,25,.16);transform:rotate(45deg)}
+.tv-bot-speech-kicker{display:block;color:var(--accent);font:9px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.tv-bot-speech p{margin:7px 0 10px;color:#37302f;font-size:12px;line-height:1.5}
+.tv-bot-speech a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid var(--line);color:var(--accent);font-size:11px;font-weight:650}
+.tv-bot-speech a b{font-size:16px;font-weight:400;transition:transform .2s ease}
+.tv-bot-speech a:hover b{transform:translate(3px,-2px)}
+@keyframes tvBotPulse{0%,100%{opacity:1;box-shadow:0 0 0 4px rgba(92,141,119,.12)}50%{opacity:.55;box-shadow:0 0 0 7px rgba(92,141,119,.04)}}
+@keyframes tvBotSpeechIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* Van Anh-inspired chapter handoff, redesigned for the Thiên Vũ visual system. */
+.tv-next-chapter{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(30px,5vw,68px);padding:0 0 clamp(70px,8vw,112px);border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(122,0,25,.018),rgba(231,194,125,.075) 70%,rgba(122,0,25,.025));}
+.tv-next-chapter:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.24;background-image:linear-gradient(rgba(122,0,25,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(122,0,25,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 72%,transparent)}
+.tv-next-chapter:after{content:"";position:absolute;left:-8%;right:-8%;bottom:15px;height:150px;z-index:-1;background:radial-gradient(ellipse at 50% 100%,rgba(231,194,125,.23),transparent 66%);filter:blur(18px);pointer-events:none}
+.tv-next-progress{min-height:68px;display:grid;grid-template-columns:auto minmax(140px,1fr) auto;align-items:center;gap:22px;border-bottom:1px solid var(--line);color:var(--muted);font:9px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.tv-next-progress-label{white-space:nowrap}
+.tv-next-progress-track{position:relative;display:flex;justify-content:space-between;align-items:center;min-width:0;height:20px}
+.tv-next-progress-track:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(122,0,25,.18)}
+.tv-next-progress-track>i{position:absolute;left:0;top:50%;height:1px;background:linear-gradient(90deg,var(--tv-champagne),var(--accent));transform:translateY(-50%);z-index:1}
+.tv-next-step{position:relative;z-index:2;width:17px;height:17px;display:grid;place-items:center;border:1px solid rgba(122,0,25,.25);border-radius:50%;background:var(--bg);color:var(--muted);font-size:7px;letter-spacing:0;transition:transform .3s ease,background .3s ease,border-color .3s ease}
+.tv-next-step.is-done{background:var(--accent-soft);border-color:rgba(122,0,25,.28);color:var(--accent)}
+.tv-next-step.is-current{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 5px rgba(122,0,25,.08)}
+.tv-next-step.is-next{border-color:var(--tv-champagne);color:var(--accent);transform:scale(1.13)}
+.tv-next-complete{display:flex;align-items:center;gap:9px;white-space:nowrap;color:var(--accent)}
+.tv-next-complete b{width:19px;height:19px;display:grid;place-items:center;border:1px solid var(--tv-ruby);border-radius:50%;font:12px/1 Arial,sans-serif;color:var(--tv-ruby)}
+.tv-next-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(170px,.72fr) minmax(300px,1.25fr) minmax(210px,.78fr);align-items:center;gap:clamp(22px,4vw,58px);padding-top:clamp(34px,5vw,62px)}
+.tv-next-preview-wrap{width:min(100%,270px);justify-self:center}
+.tv-next-preview-stack{position:relative;padding:12px 12px 38px;border:1px solid rgba(122,0,25,.15);background:rgba(255,255,255,.62);box-shadow:0 18px 42px rgba(31,25,27,.08);transform:rotate(-2deg);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tv-next-preview-stack:before,.tv-next-preview-stack:after{content:"";position:absolute;inset:8px -8px -8px 8px;z-index:-1;border:1px solid rgba(122,0,25,.13);background:rgba(255,255,255,.34)}
+.tv-next-preview-stack:after{inset:15px -15px -15px 15px;z-index:-2;opacity:.55}
+.tv-next-preview-wrap:hover .tv-next-preview-stack{transform:rotate(0) translateY(-5px);box-shadow:0 25px 55px rgba(31,25,27,.12)}
+.tv-next-preview{position:relative;margin:0;overflow:hidden;aspect-ratio:1.2;background:#e8e1d9}
+.tv-next-preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);filter:saturate(.88)}
+.tv-next-preview-wrap:hover .tv-next-preview img{transform:scale(1.045)}
+.tv-next-preview figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;background:linear-gradient(transparent,rgba(28,15,19,.72));color:#fff;font:10px/1.2 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em}
+.tv-next-preview figcaption b{color:var(--tv-champagne);font-weight:500;padding:0 4px}
+.tv-next-preview figcaption small{font-size:8px;color:rgba(255,255,255,.78)}
+.tv-next-preview-note{display:flex;justify-content:space-between;gap:8px;margin-top:17px;color:var(--muted);font:8px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.tv-next-preview-note b{font-weight:500;color:var(--accent)}
+.tv-next-copy{min-width:0}
+.tv-next-kicker{display:flex;align-items:center;gap:12px;color:var(--accent);font:9px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.tv-next-kicker i{width:30px;height:1px;background:var(--tv-champagne)}
+.tv-next-copy h2{margin:18px 0 15px;color:var(--accent);font-family:var(--type-display,Inter,"Helvetica Neue",Arial,sans-serif);font-size:clamp(40px,5.2vw,76px);font-weight:500;line-height:.98;letter-spacing:-.06em;max-width:12ch}
+.tv-next-dot{color:var(--tv-champagne)}
+.tv-next-copy p{max-width:54ch;color:var(--muted);font-size:14px;line-height:1.72}
+.tv-next-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:46px;margin-top:24px;padding:0 18px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;font:10px/1 "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 26px rgba(122,0,25,.13);transition:transform .3s var(--ease),box-shadow .3s ease,background .3s ease}
+.tv-next-cta b{font:18px/1 Arial,sans-serif;color:var(--tv-champagne);transition:transform .25s ease}
+.tv-next-cta:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(122,0,25,.2);background:#920020}
+.tv-next-cta:hover b{transform:translate(3px,-3px)}
+.tv-next-footnote{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font:8px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em}
+.tv-next-guide{min-width:0;padding:12px 14px 14px;border:1px solid rgba(122,0,25,.13);background:rgba(255,255,255,.38);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(31,25,27,.035)}
+.tv-bot-stage-end{height:220px;min-height:220px;width:100%;max-width:230px;margin:0 auto}
+.tv-next-guide-list{padding-top:9px;border-top:1px solid var(--line)}
+.tv-next-guide-title{margin-bottom:8px;color:var(--accent);font:8px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.tv-next-guide-list ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tv-next-guide-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(122,0,25,.08);color:#4d4542;font-size:10px;line-height:1.4}
+.tv-next-guide-list li span{color:var(--accent);font:8px/1 "SFMono-Regular",Consolas,monospace}
+.tv-next-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none}
+@media(max-width:980px){
+ .tv-next-grid{grid-template-columns:minmax(170px,.72fr) minmax(0,1.28fr);gap:28px}
+ .tv-next-guide{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);align-items:center;gap:18px}
+ .tv-bot-stage-end{height:190px;min-height:190px}
+}
+@media(max-width:720px){
+ .tv-page-intro-main{grid-template-columns:minmax(0,1fr) 116px;gap:5px;min-height:260px}
+ .tv-page-intro-copy{padding:26px 0 20px;min-width:0}
+ .tv-page-intro h1{font-size:clamp(39px,10.6vw,58px);line-height:.95;max-width:100%;overflow-wrap:anywhere}
+ .tv-page-intro p{font-size:13px;line-height:1.52;margin-top:14px;max-width:30ch}
+ .tv-bot-stage-intro{height:205px;min-height:205px;width:120px;justify-self:end}
+ .tv-bot-stage-overline{left:3px;right:3px;top:2px;gap:4px;font-size:7px;letter-spacing:.04em}
+ .tv-bot-stage-overline b{display:none}
+ .tv-bot-stage-cue{left:2px;bottom:2px;font-size:6px;letter-spacing:.035em}
+ .tv-bot-talk{right:2px;bottom:1px;padding:6px 7px;font-size:7px}
+ .tv-bot-speech{right:-3px;top:24px;width:154px;padding:11px 12px}
+ .tv-next-chapter{margin-top:22px;padding-bottom:76px}
+ .tv-next-progress{min-height:58px;grid-template-columns:1fr auto;gap:10px}
+ .tv-next-progress-track{grid-column:1/-1;grid-row:2;margin:0 0 10px}
+ .tv-next-complete{grid-column:2;grid-row:1;font-size:8px}
+ .tv-next-grid{grid-template-columns:1fr;gap:28px;padding-top:32px}
+ .tv-next-preview-wrap{width:min(78%,270px);justify-self:start;margin-left:12px}
+ .tv-next-copy h2{font-size:clamp(42px,11vw,58px);margin:14px 0 12px}
+ .tv-next-copy p{font-size:13px}
+ .tv-next-footnote{margin-top:22px}
+ .tv-next-guide{grid-column:auto;grid-template-columns:minmax(120px,.78fr) minmax(0,1.22fr);gap:8px;padding:8px}
+ .tv-bot-stage-end{height:172px;min-height:172px;width:100%}
+ .tv-next-guide-list li{font-size:9px;padding:7px 0}
+ .tv-next-wave{height:100px}
+}
+@media(max-width:380px){
+ .tv-page-intro-main{grid-template-columns:minmax(0,1fr) 100px}
+ .tv-bot-stage-intro{width:105px;height:185px;min-height:185px}
+ .tv-page-intro h1{font-size:clamp(36px,10vw,43px)}
+ .tv-next-guide{grid-template-columns:112px minmax(0,1fr)}
+ .tv-bot-stage-end{height:150px;min-height:150px}
+ .tv-bot-stage-cue{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .tv-bot-stage-overline i{animation:none!important}
+ .tv-bot-speech{animation:none!important}
+ .tv-next-preview-stack,.tv-next-preview img,.tv-next-cta,.tv-next-cta b{transition:none!important}
+}
+</style>
+
+
+<style id="tv-liquid-v3">
+/* Van Anh-inspired chapter handoff: one bold link, no panels, rail, preview or decoration. */
+.tv-chapter-end{margin-top:clamp(30px,5vw,68px);overflow:hidden}
+.tv-next-simple{display:block;background:#7a0019;color:#f7f7f5;text-decoration:none;transition:background .3s ease;--wave-hot:#fff0c6;--wave-bright:#e7c27d;--wave-soft:#e3a7af}
+.tv-next-simple:hover{background:#5c0015;color:#fff}
+.tv-next-simple:focus-visible{outline:3px solid #e7c27d;outline-offset:-6px}
+.tv-next-simple-inner{min-height:clamp(210px,25vw,350px);padding-block:clamp(38px,6vw,82px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.tv-next-simple small{display:block;font:11px/1.5 Consolas,monospace;letter-spacing:.13em;color:#f3d8b1}
+.tv-next-simple strong{display:block;font-family:var(--type-display,Inter,"Helvetica Neue",Arial,sans-serif);font-size:clamp(40px,7.3vw,112px);font-weight:550;line-height:1.04;letter-spacing:-.07em;margin:14px 0;color:inherit;overflow-wrap:anywhere}
+.tv-next-simple strong>span{color:#e7c27d}
+.tv-next-simple p{margin:0;color:#f5e8d0;font-size:clamp(14px,1.35vw,18px);line-height:1.55}
+.tv-next-simple b{flex:none;font-size:clamp(42px,7vw,92px);font-weight:400;line-height:1;transition:transform .3s var(--ease);color:#f5e8d0}
+.tv-next-simple:hover b{transform:translate(7px,-7px)}
+/* The page intro is now typographic. The companion is never remounted inside a page. */
+.tv-page-intro-main{display:flex;align-items:center;justify-content:flex-start;min-height:clamp(220px,29vw,340px);grid-template-columns:none}
+.tv-page-intro-copy{width:100%;max-width:100%;padding-right:clamp(0px,10vw,160px)}
+.tv-page-intro h1{max-width:100%;overflow-wrap:normal}
+/* One persistent robot, present from the first HTML paint, including system boot. */
+#tv-companion{position:fixed;z-index:510;right:clamp(8px,2vw,26px);top:64%;transform:translateY(-50%);width:clamp(154px,13vw,206px);height:clamp(174px,15vw,228px);isolation:isolate;pointer-events:none;transition:opacity .2s ease}
+.tv-companion-visual{position:absolute;inset:0 0 19px;pointer-events:none;filter:drop-shadow(0 12px 17px rgba(56,13,25,.15))}
+.tv-companion-visual canvas,.tv-companion-fallback{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.tv-companion-visual canvas{opacity:0;transition:opacity .18s ease}
+.tv-companion-fallback{opacity:1;transition:opacity .18s ease,transform .15s ease;will-change:transform}
+#tv-companion.is-3d-ready canvas{opacity:1}
+#tv-companion.is-3d-ready .tv-companion-fallback{opacity:0;visibility:hidden}
+.tv-companion-hit{position:absolute;inset:12% 12% 21%;pointer-events:auto;border:0;background:transparent;border-radius:42%;cursor:pointer;padding:0}
+.tv-companion-hit:focus-visible{outline:2px solid #a00024;outline-offset:2px}
+.tv-companion-toggle{position:absolute;bottom:0;right:0;pointer-events:auto;display:grid;place-items:center;min-width:25px;min-height:25px;padding:3px 8px;border:1px solid rgba(122,0,25,.18);background:rgba(247,247,245,.94);color:#7a0019;border-radius:999px;font:12px/1.4 Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(35,17,19,.05)}
+.tv-companion-bubble{position:absolute;bottom:100%;right:0;pointer-events:auto;width:185px;background:rgba(247,247,245,.98);border:1px solid rgba(122,0,25,.18);color:#282023;box-shadow:0 10px 25px rgba(32,15,18,.1);border-radius:12px 12px 3px 12px;padding:12px;font-size:12px;line-height:1.45}
+.tv-companion-bubble[hidden]{display:none!important}
+.tv-companion-bubble p{margin:0 0 8px}.tv-companion-bubble a{color:#7a0019;font-weight:650}
+#tv-companion.is-collapsed{height:28px;width:84px;top:auto;bottom:16px;transform:none}
+#tv-companion.is-collapsed .tv-companion-visual,#tv-companion.is-collapsed .tv-companion-hit,#tv-companion.is-collapsed .tv-companion-bubble{display:none}
+body.nav-open #tv-companion,body:has(dialog[open]) #tv-companion{visibility:hidden;pointer-events:none}
+@media(max-width:720px){.tv-next-simple-inner{gap:12px;min-height:190px;padding-block:38px}.tv-next-simple strong{font-size:clamp(34px,9.8vw,64px)}.tv-next-simple small{font-size:9px}.tv-next-simple b{font-size:44px}.tv-page-intro-copy{padding-right:0}.tv-page-intro-main{display:flex;min-height:245px}.tv-page-intro h1{font-size:clamp(45px,13vw,76px);overflow-wrap:anywhere}#tv-companion{width:105px;height:126px;right:5px;top:66%}.tv-companion-toggle{min-width:24px;min-height:24px}.tv-companion-bubble{width:160px}}
+@media(prefers-reduced-motion:reduce){.tv-next-simple,.tv-next-simple b,.tv-companion-fallback,.tv-companion-visual canvas{transition:none!important}.tv-next-simple:hover b{transform:none}}
+</style>
+
 </head>
 <body>
+
+<aside id="tv-companion" aria-label="Portfolio companion guide" data-model="loading">
+<div class="tv-companion-visual"><img class="tv-companion-fallback" src="assets/companion/guide-bot-front-fallback.png" alt="" fetchpriority="high" decoding="async"><canvas role="img" aria-label="Interactive 3D robot following your pointer"></canvas></div>
+<button class="tv-companion-hit" type="button" aria-label="Ask companion to guide you" aria-expanded="false"></button>
+<button class="tv-companion-toggle" type="button" aria-label="Hide companion" aria-expanded="true" title="Hide companion">−</button>
+<div class="tv-companion-bubble" hidden><p>Ready for the next chapter?</p><a data-page="systems" href="#automation-lab">Explore Systems ↗</a></div>
+</aside>
+
 <a id="xl-skip" href="#top">Skip to content</a>
 <noscript><style>.system-boot{display:none!important}.reveal{opacity:1!important;transform:none!important;visibility:visible!important}.web-card.has-shot::before{display:none!important}.metric-live-number,.signal-number{opacity:1!important}.work-index{display:none!important}</style></noscript>
   <div class="system-boot" id="system-boot" aria-label="Portfolio introduction">
@@ -110,15 +363,15 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
 
 <header class="site-header" id="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="#top">THIÊN VŨ</a>
+      <a class="wordmark" data-page="home" href="#top">THIÊN VŨ</a>
       <nav class="nav" id="nav" aria-label="Primary navigation">
         <div class="nav-mobile-head" aria-hidden="true"><span>Portfolio / Navigation</span><span>01 / 05</span></div>
-        <a href="#automation-lab" style="--nav-delay:.16s"><span class="nav-mobile-number" aria-hidden="true">01</span><span class="nav-mobile-label"><span>Systems</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a href="#work" style="--nav-delay:.22s"><span class="nav-mobile-number" aria-hidden="true">02</span><span class="nav-mobile-label"><span>Case Studies</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a data-page="systems" href="#automation-lab" style="--nav-delay:.16s"><span class="nav-mobile-number" aria-hidden="true">01</span><span class="nav-mobile-label"><span>Systems</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a data-page="work" href="#work" style="--nav-delay:.22s"><span class="nav-mobile-number" aria-hidden="true">02</span><span class="nav-mobile-label"><span>Case Studies</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 
-        <a href="#experience" style="--nav-delay:.28s"><span class="nav-mobile-number" aria-hidden="true">03</span><span class="nav-mobile-label"><span>Experience</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a href="#vision" style="--nav-delay:.34s"><span class="nav-mobile-number" aria-hidden="true">04</span><span class="nav-mobile-label"><span>Direction</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a href="#contact" style="--nav-delay:.40s"><span class="nav-mobile-number" aria-hidden="true">05</span><span class="nav-mobile-label"><span>Contact</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a data-page="experience" href="#experience" style="--nav-delay:.28s"><span class="nav-mobile-number" aria-hidden="true">03</span><span class="nav-mobile-label"><span>Experience</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a data-page="direction" href="#vision" style="--nav-delay:.34s"><span class="nav-mobile-number" aria-hidden="true">04</span><span class="nav-mobile-label"><span>Direction</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a data-page="contact" href="#contact" style="--nav-delay:.4s"><span class="nav-mobile-number" aria-hidden="true">05</span><span class="nav-mobile-label"><span>Contact</span></span><span class="nav-mobile-arrow" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <div class="nav-mobile-foot" aria-hidden="true"><span>NGUYỄN THIÊN VŨ</span><span>SYSTEMS / AUTOMATION</span></div>
       </nav>
       <button class="menu-btn" id="menu-btn" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
@@ -126,6 +379,8 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
   </header>
 
   <main id="top" tabindex="-1">
+<article class="tv-page tv-page-home" id="tv-page-home" data-view="home" aria-hidden="false">
+
     <section class="hero hero-v2">
       <div class="shell hero-grid">
         <div class="reveal">
@@ -134,7 +389,7 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
           <p class="hero-copy"><span class="desktop-hero-text">At ANCARAT, I engineer browser automation, AI-assisted catalog publishing and e-commerce tools. A single GenLogin flow completes product setup over 88% faster, while concurrent profiles process 200+ full products per day.</span><span class="mobile-hero-text">An automated catalog pipeline processes a full product in under 7 minutes. Parallel profiles deliver 200+ products daily.</span></p>
           <div class="hero-actions">
             <a class="primary-link" href="#operational-impact">Measured impact<svg class="hero-cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M5.5 3.5 H12.5 V10.5"/></svg></a>
-            <a class="secondary-link" href="#work">Case studies<svg class="hero-cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M5.5 3.5 H12.5 V10.5"/></svg></a>
+            <a class="secondary-link" data-page="work" href="#work">Case studies<svg class="hero-cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M5.5 3.5 H12.5 V10.5"/></svg></a>
             <a class="resume-link" href="Nguyen_Thien_Vu_Resume.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Résumé PDF — Nguyễn Thiên Vũ résumé, opens in a new tab">Résumé PDF<svg class="hero-cta-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M5.5 3.5 H12.5 V10.5"/></svg></a>
           </div>
 <div class="hero-meta"><span>Nguyễn Thiên Vũ</span><span>ANCARAT · Late 2023–Present</span><span>Automation · Applied AI · Commerce</span><a class="hero-github" href="https://github.com/vaicauchuyentreninternet-crypto/thien-vu-portfolio" target="_blank" rel="noopener noreferrer">GitHub / portfolio source ↗︎</a></div>
@@ -269,7 +524,19 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
  </div>
 </section>
 
-    <section class="section automation-lab" id="automation-lab">
+
+<section class="tv-chapter-end" aria-label="Continue to Systems">
+<a class="tv-next-simple" data-page="systems" href="#automation-lab"><div class="tv-next-simple-inner shell"><div><small>NEXT CHAPTER</small><strong data-ink="">SYSTEMS<span>.</span></strong><p>Structure. Automate. Improve.</p></div><b aria-hidden="true">↗</b></div></a>
+</section>
+    </article>
+<article class="tv-page tv-page-systems" id="tv-page-systems" data-view="systems" hidden aria-hidden="true" inert>
+
+  <div class="tv-page-intro" data-page-intro="systems">
+    <div class="tv-page-intro-top"><span>02 / 06</span><span>STRUCTURE · AUTOMATION · OPERATIONS</span></div>
+    <div class="tv-page-intro-main"><div class="tv-page-intro-copy"><div class="tv-page-intro-kicker">SYSTEMS / ENGINEERING</div><h1 data-ink><span class="ink-word">SYSTEMS</span><span class="tv-intro-dot">.</span></h1><p>Automation, workflow design and operational control.</p></div></div>
+    <div class="tv-page-intro-bottom"><span>SCROLL TO EXPLORE</span><span>STRUCTURE / AUTOMATE</span></div>
+  </div>
+<section class="section automation-lab" id="automation-lab">
       <div class="shell section-head reveal">
         <div><div class="label">SYSTEMS PRACTICE</div><h2>Automate the bottleneck. Keep control of the result.</h2></div>
         <p><span class="desktop-section-copy">My builds move from clear inputs to repeatable execution: data capture, JavaScript rules, browser automation, validation and recoverable exceptions.</span><span class="mobile-section-copy">Browser automation, reliable data handling and built-in recovery paths.</span></p>
@@ -361,7 +628,19 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
         </div>
       </div>
     </section>
-    <section class="section featured" id="work">
+
+<section class="tv-chapter-end" aria-label="Continue to Case Studies">
+<a class="tv-next-simple" data-page="work" href="#work"><div class="tv-next-simple-inner shell"><div><small>NEXT CHAPTER</small><strong data-ink="">CASE STUDIES<span>.</span></strong><p>Explore the systems behind the outcomes.</p></div><b aria-hidden="true">↗</b></div></a>
+</section>
+    </article>
+<article class="tv-page tv-page-work" id="tv-page-work" data-view="work" hidden aria-hidden="true" inert>
+
+  <div class="tv-page-intro" data-page-intro="work">
+    <div class="tv-page-intro-top"><span>03 / 06</span><span>SELECTED BUILDS · REAL OPERATIONS</span></div>
+    <div class="tv-page-intro-main"><div class="tv-page-intro-copy"><div class="tv-page-intro-kicker">BUILD / MEASURE</div><h1 data-ink><span class="ink-word">CASE</span> <span class="ink-word">STUDIES</span><span class="tv-intro-dot">.</span></h1><p>E-commerce systems, AI-assisted operations, reporting and web experiences.</p></div></div>
+    <div class="tv-page-intro-bottom"><span>SELECTED WORK</span><span>BUILD / MEASURE</span></div>
+  </div>
+<section class="section featured" id="work">
       <div class="shell section-head reveal">
         <div><div class="label">SELECTED SYSTEMS</div><h2>Four builds with tangible business value.</h2></div>
         <p><span class="desktop-section-copy">Each case covers the problem, my role, the technical decisions and the operational outcome.</span><span class="mobile-section-copy">Practical builds, clear ownership and measured outcomes.</span></p>
@@ -585,7 +864,19 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
   <article class="web-more-item"><div class="label">CAMPAIGN / GA4 TRACKING</div><h3>Vietnamese Women · GA4</h3><p>Built a responsive Vietnamese Women campaign page with guided product exploration and GA4 e-commerce event tracking logic.</p><span class="web-not-live">HTML · JavaScript · GA4 e-commerce</span></article>
  </div>
 
-    <section class="section experience" id="experience">
+
+<section class="tv-chapter-end" aria-label="Continue to Experience">
+<a class="tv-next-simple" data-page="experience" href="#experience"><div class="tv-next-simple-inner shell"><div><small>NEXT CHAPTER</small><strong data-ink="">EXPERIENCE<span>.</span></strong><p>Roles, ownership and capabilities in practice.</p></div><b aria-hidden="true">↗</b></div></a>
+</section>
+    </article>
+<article class="tv-page tv-page-experience" id="tv-page-experience" data-view="experience" hidden aria-hidden="true" inert>
+
+  <div class="tv-page-intro" data-page-intro="experience">
+    <div class="tv-page-intro-top"><span>04 / 06</span><span>ROLE · OWNERSHIP · CAPABILITIES</span></div>
+    <div class="tv-page-intro-main"><div class="tv-page-intro-copy"><div class="tv-page-intro-kicker">EXPERIENCE / PRACTICE</div><h1 data-ink><span class="ink-word">EXPERIENCE</span><span class="tv-intro-dot">.</span></h1><p>Automation engineering, e-commerce technology and web operations.</p></div></div>
+    <div class="tv-page-intro-bottom"><span>WHAT I HAVE BUILT</span><span>OWNERSHIP / PRACTICE</span></div>
+  </div>
+<section class="section experience" id="experience">
       <div class="shell section-head reveal">
         <div><div class="label">EXPERIENCE</div><h2>Building automation and commerce technology at ANCARAT.</h2></div>
         <p><span class="desktop-section-copy">Since late 2023: delivered browser automation, AI catalog workflows, websites, reporting and senior-level marketing execution at ANCARAT.</span><span class="mobile-section-copy">Catalog automation, web development, reporting and applied AI.</span></p>
@@ -679,7 +970,19 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
       </div>
     </section>
 
-    <section class="section vision" id="vision">
+
+<section class="tv-chapter-end" aria-label="Continue to Direction">
+<a class="tv-next-simple" data-page="direction" href="#vision"><div class="tv-next-simple-inner shell"><div><small>NEXT CHAPTER</small><strong data-ink="">DIRECTION<span>.</span></strong><p>What I am building toward.</p></div><b aria-hidden="true">↗</b></div></a>
+</section>
+    </article>
+<article class="tv-page tv-page-direction" id="tv-page-direction" data-view="direction" hidden aria-hidden="true" inert>
+
+  <div class="tv-page-intro" data-page-intro="direction">
+    <div class="tv-page-intro-top"><span>05 / 06</span><span>VISION · LEARNING · IMPROVEMENT</span></div>
+    <div class="tv-page-intro-main"><div class="tv-page-intro-copy"><div class="tv-page-intro-kicker">VISION / IMPROVEMENT</div><h1 data-ink><span class="ink-word">DIRECTION</span><span class="tv-intro-dot">.</span></h1><p>Stronger AI automation and reliable products, built from practical work.</p></div></div>
+    <div class="tv-page-intro-bottom"><span>WHAT COMES NEXT</span><span>LEARN / IMPROVE</span></div>
+  </div>
+<section class="section vision" id="vision">
       <div class="shell section-head reveal">
         <div><div class="label">DIRECTION</div><h2>The next step: stronger AI automation and reliable products.</h2></div>
         <p><span class="desktop-section-copy">I am focused on AI-powered workflow execution, dependable browser agents and commerce tools that scale from one task to an entire team.</span><span class="mobile-section-copy">Building toward scalable AI automation, agents and developer tooling.</span></p>
@@ -797,7 +1100,19 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
       </div>
     </section>
 
-    <section class="contact" id="contact">
+
+<section class="tv-chapter-end" aria-label="Continue to Let’s Connect">
+<a class="tv-next-simple" data-page="contact" href="#contact"><div class="tv-next-simple-inner shell"><div><small>NEXT CHAPTER</small><strong data-ink="">LET’S CONNECT<span>.</span></strong><p>Start a conversation.</p></div><b aria-hidden="true">↗</b></div></a>
+</section>
+    </article>
+<article class="tv-page tv-page-contact" id="tv-page-contact" data-view="contact" hidden aria-hidden="true" inert>
+
+  <div class="tv-page-intro" data-page-intro="contact">
+    <div class="tv-page-intro-top"><span>06 / 06</span><span>CONTACT · COLLABORATION</span></div>
+    <div class="tv-page-intro-main"><div class="tv-page-intro-copy"><div class="tv-page-intro-kicker">NEXT / CONVERSATION</div><h1 data-ink><span class="ink-word">LET'S</span> <span class="ink-word">CONNECT</span><span class="tv-intro-dot">.</span></h1><p>If the work involves a process that should run better, I am interested.</p></div></div>
+    <div class="tv-page-intro-bottom"><span>START A CONVERSATION</span><span>NGUYEN THIEN VU</span></div>
+  </div>
+<section class="contact" id="contact">
       <div class="shell reveal">
         <div class="label">CONTACT</div>
         <h2>Looking for someone who can turn a bottleneck into working code?</h2>
@@ -806,9 +1121,17 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
         <footer class="footer"><span>NGUYỄN THIÊN VŨ</span><span>Automation · Applied AI · Web Systems · <a href="https://github.com/vaicauchuyentreninternet-crypto/thien-vu-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></span></footer>
       </div>
     </section>
-  </main>
 
-  <dialog id="case-dialog" aria-labelledby="case-title">
+<section class="tv-chapter-end" aria-label="Return to overview">
+<a class="tv-next-simple" data-page="home" href="#top"><div class="tv-next-simple-inner shell"><div><small>BACK TO THE BEGINNING</small><strong data-ink="">BACK TO OVERVIEW<span>.</span></strong><p>Revisit the work.</p></div><b aria-hidden="true">↗</b></div></a>
+</section>
+  </article>
+</main>
+
+  
+<div class="tv-page-transition" id="tv-page-transition" aria-hidden="true"><div class="tv-page-transition-panel"></div><div class="tv-page-transition-label" id="tv-page-transition-label">SYSTEMS<span>.</span></div></div>
+<div id="tv-page-status" class="tv-page-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<dialog id="case-dialog" aria-labelledby="case-title">
     <div class="case-shell">
       <div class="case-top"><div class="label">CASE STUDY</div><button class="case-close" id="case-close" aria-label="Close case study">×</button></div>
       <section class="case-hero"><div class="case-kicker" id="case-kicker"></div><h2 id="case-title"></h2><p id="case-lead"></p></section>
@@ -824,7 +1147,7 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
     </div>
   </dialog>
 
-  <script>const CONFIG={email:"thienvunguyen131@gmail.com",linkedin:"",resume:"Nguyen_Thien_Vu_Resume.pdf"};const ASSETS={realscreenshot:"genlogin-workflow.png",portrait:"assets/portrait.webp",landing:"assets/landing.webp",powerauto:"assets/powerauto.webp",checkminus:"assets/checkminus.webp",dashboard:"assets/dashboard.webp",blender:"assets/blender.webp"};ASSETS.genlogin="assets/genlogin.svg";document.querySelectorAll("[data-asset]").forEach(img=>{const key=img.dataset.asset;if(ASSETS[key])img.src=ASSETS[key]});const caseData={genlogin:{kicker:"BROWSER AUTOMATION / CATALOG PIPELINE",title:"From one-hour product entry to under seven minutes.",lead:"One GenLogin pipeline handles image processing, category mapping, AI content and attributes in under 7 minutes per product, scaling to 200+ records/day across parallel profiles.",coverAsset:"genlogin",coverTitle:"Source → Classify → Content → Validate → Publish / Retry",coverCaption:"Workflow architecture mapped from exported GenLogin graphs: data, media, AI content, validation and retry.",contextTitle:"Product updates involve more than filling in a form.",contextCopy:"I built a complete catalog workflow: product intake, image handling, categorization, AI copy, attributes, testing and publishing. One flow cut completion time from about 60 to under 7 minutes. Running browser profiles in parallel delivers 200+ products/day, with failed tasks automatically returning to the retry queue.",facts:{Role:"Automation / Catalog operations",Time:"~60 min → <7 min/product · one flow",DailyThroughput:"200+ complete products/day · concurrent profiles",Exceptions:"24 of 749 observed (3.20%) · automatically re-queued",Graph:"19 exports · 2,489 nodes · 51 JavaScript/Eval actions",DeepDive:"176 nodes · 256 edges · 36 code actions"},ownership:[["Built / configured","Browser graph logic, JavaScript transformations, variable handoffs, conditional checks and practical data-entry steps."],["System context","Back-office product data and AI assistance were connected through browser workflows and intermediate files."],["Runtime results","Single-flow processing: ~60 → <7 minutes/product. Concurrent throughput: 200+ products/day. Retry queue: 24 exceptions across 749 cases (3.20%)."]],decisions:[["Boundary 01","Read product and SKU state before asking an LLM to draft content. Never turn unsupported attributes into asserted product facts."],["Boundary 02","Treat exceptions as recoverable work: isolate failed product state, send tasks back to a queue, retry and preserve logs for diagnosis."],["Boundary 03","Build validation / test paths inside the workflow. Scale through parallel profiles only within API quota, account and host capacity; keep AI output reviewable."]],architecture:["SKU / source data","Images + classification","AI copy + attributes","Validation / test","CMS publish","Retry queue / logs"],artifacts:[["realscreenshot","Real GenLogin App Editor — the ‘up so luong web’ workflow running with live logs (Nov 2026)."],["genlogin","Workflow topology: SKU intake, browser nodes, JavaScript, AI content, conditional routing, validation and retries."]],before:["~60 minutes of entry and completion per product","Four-person team: ~50 descriptions/day, limited to copy-only tasks","Manual recovery when fields, UI states or generated output fail"],after:["Under 7 minutes per product with one automated flow (>88% time reduction)","200+ products/day with concurrent profiles, including images, taxonomy, content and attributes","24/749 observed exceptions (3.20%); failed work is automatically re-queued"],results:[["<7 min","Full product completion in one flow, down from ~60 min"],["200+","Full product records per day across parallel profiles"],["24/749","Exceptions across 749 runs; automatic queue-based retries"],["19 / 2,489","GenLogin workflows / graph nodes"]],lessons:["Design recovery into the workflow: queue failed tasks, preserve state and retry automatically.","Measure the complete task, not just the text field: images, category, description and attributes.","Scale horizontally by increasing browser profiles while balancing API capacity and machine resources."]},commerce:{kicker:"E-COMMERCE SYSTEMS / FEATURED CASE 01",title:"Structuring catalog operations for a growing e-commerce business.",lead:"A connected operating flow for product data, taxonomy, variants, content, publishing and measurement.",coverAsset:"landing",coverTitle:"Product → Taxonomy → Variant → Content → Publishing → Measurement",coverCaption:"The customer-facing page is one visible output. The case study focuses on the operating structure behind product preparation, publishing and measurement.",contextTitle:"Catalog complexity was increasing faster than the process used to manage it.",contextCopy:"The work involved thousands of product records, more than a thousand variants, reusable attribute groups and customer-facing publishing. The challenge was to create enough structure that recurring product work could be operated consistently instead of handled as a series of one-off edits.",facts:{Role:"E-commerce Technology / Web Systems",Scale:"2,000+ records · 1,600+ variants",Structure:"200+ attribute groups · 20 primary filters",Scope:"Catalog → Web → Measurement"},ownership:[["Owned","Catalog structure, taxonomy logic, variant processing, product preparation, selected web implementation and measurement work."],["Collaborated","Campaign content, product/business requirements and customer-facing implementation that depended on multiple teams."],["Boundary","Core commerce infrastructure and broader business outcomes were outside my direct ownership."]],decisions:[["Decision 01","Use reusable catalog rules so classification could be repeated consistently instead of rebuilt product by product."],["Decision 02","Keep product, variant, content and publishing states distinct so each handoff could be checked clearly."],["Decision 03","Include measurement in the implementation flow rather than adding it only after publishing."]],architecture:["Product","Taxonomy","Variant","Content","Price / Inventory","Website","GTM / GA4"],artifacts:[["landing","Customer-facing ANCARAT campaign page: evidence of the publishing layer where structured product and content work reaches customers."],["blender","3D product-visual study: one supporting artifact from the content and premium product-presentation workflow."]],before:["Product updates handled as separate tasks","Classification and variant checks repeated manually","Publishing and measurement treated as downstream work"],after:["Reusable catalog structure","Clearer product-to-variant operating flow","Publishing connected to measurement as one system"],results:[["2,000+","Product records structured"],["1,600+","Variants processed"],["200+","Reusable attribute groups"],["20","Primary filter systems"]],lessons:["Structure the data before automating the process.","Do not turn every exception into a permanent rule.","Measurement works better when it is designed with the publishing flow."]},event:{kicker:"EVENT OPERATIONS / FEATURED CASE 02",title:"Connecting registration, communication and event operations in one flow.",lead:"A repeatable workflow for intake, validation, queue assignment, customer communication, verification and reward handling.",coverAsset:"powerauto",coverTitle:"Form → Processing → Queue → Email → QR → Reward",coverCaption:"A real Power Automate flow showing conditional logic, duplicate checking, queue branches and outbound communication.",contextTitle:"Each registration triggered several small steps that had to stay consistent.",contextCopy:"Registration data had to move through processing, queue assignment, customer communication and on-site operations. The value came from making those handoffs predictable, not from automating one isolated action.",facts:{Role:"Automation / Event Operations",Evidence:"Power Automate + browser workflow",Scope:"Registration → Event",Focus:"Reduce repeated manual handling"},ownership:[["Owned","Workflow logic, conditional branches, queue-related processing, automated communication and operational testing."],["Collaborated","On-site event operations, verification and reward handling that used the outputs of the workflow."],["Boundary","Platform internals and broader event strategy were outside my direct ownership."]],decisions:[["Decision 01","Check duplicate state before continuing so downstream actions are not repeated unnecessarily."],["Decision 02","Branch queue logic by operating condition rather than relying on manual numbering."],["Decision 03","Keep customer communication inside the same flow so status and messaging stay connected."]],architecture:["Registration","Validation","Queue","Email","QR / Check","Reward","Report"],artifacts:[["powerauto","Power Automate workflow with duplicate checks, conditions, queue assignment and email steps."],["checkminus","Browser-automation map used for operational checking across multiple store workflows and spreadsheet outputs."]],before:["Repeated manual handling after each registration","Queue and communication steps depended on operator memory","Status visibility spread across actions"],after:["A repeatable processing flow","Queue and email logic connected to the same workflow","Operational state easier to follow during event use"],results:[["1 connected flow","Registration to operations"],["Queue logic","Handled inside automation"],["Automated email","Tied to workflow state"]],lessons:["Design the handoffs before choosing the automation.","Operational status matters as much as the initial trigger.","A production workflow needs exceptions and fallback paths, not only the happy path."]},bi:{kicker:"DATA & BUSINESS INTELLIGENCE / FEATURED CASE 03",title:"Turning operational data into a usable customer and revenue reporting layer.",lead:"A reporting layer organized around recurring business questions rather than charts for their own sake.",coverAsset:"dashboard",coverTitle:"Raw data → Segmentation → Dashboard → Decision",coverCaption:"A real dealer dashboard with date controls, RFM-style segmentation, inactivity bands and detailed revenue tables.",contextTitle:"Important customer and revenue questions were spread across multiple operational views.",contextCopy:"Revenue alone was not enough. The reporting needed to connect customer and dealer behavior, order activity, recency, cumulative value and operational context in a view that could be read quickly and reused regularly.",facts:{Role:"Data & Business Analytics",Focus:"Revenue + segmentation",Artifact:"Dealer dashboard",Scope:"200K+ rows · 10M+ metrics"},ownership:[["Owned","Metric logic, data mapping, segmentation structure, dashboard organization and reporting workflows."],["Collaborated","Business interpretation and operational questions that shaped which views were useful."],["Boundary","Upstream accounting systems and outcomes outside the reporting scope were not part of my direct ownership."]],decisions:[["Decision 01","Organize the dashboard around recurring questions such as inactivity, value and recency rather than a generic KPI wall."],["Decision 02","Keep segmentation and detailed records in the same workflow so summary and drill-down remain connected."],["Decision 03","Use repeatable mapping logic and date controls so the view supports recurring reporting instead of one-off analysis."]],architecture:["Source data","Mapping","Segmentation","Metrics","Dashboard","Review"],artifacts:[["dashboard","Dealer reporting dashboard with segmentation, inactive bands, filters and detailed revenue data."]],before:["Questions answered across separate views","Harder to compare dealer/customer states consistently","Summary and detailed records disconnected"],after:["One reporting layer for key operating questions","Reusable segmentation logic","Summary blocks connected to detailed records"],results:[["200K+ rows","Structured for reporting logic"],["10M+ metrics","Used across business monitoring"],["Automated reporting","Supports decision visibility"]],lessons:["A dashboard is useful when it supports a recurring decision.","Define segmentation before visualizing it.","Showing less can improve trust when every element maps to a real question."]}};const header=document.getElementById("site-header");addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>16),{passive:true});const menu=document.getElementById("menu-btn"),nav=document.getElementById("nav");const mobileNavQuery=matchMedia("(max-width:720px)");const visibleNavLinks=()=>[...nav.querySelectorAll("a")].filter(a=>getComputedStyle(a).display!=="none");const setNav=(open,restoreFocus=true)=>{open=Boolean(open&&mobileNavQuery.matches);nav.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");document.body.classList.toggle("nav-open",open);if(!open&&restoreFocus&&nav.contains(document.activeElement))menu.focus({preventScroll:true})};menu.addEventListener("click",()=>setNav(!nav.classList.contains("open")));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setNav(false,false)));document.addEventListener("keydown",event=>{if(!nav.classList.contains("open"))return;if(event.key==="Escape"){event.preventDefault();setNav(false);menu.focus({preventScroll:true})}else if(event.key==="Tab"){const focusable=[...visibleNavLinks(),menu];const index=focusable.indexOf(document.activeElement);if(event.shiftKey&&index<=0){event.preventDefault();focusable[focusable.length-1].focus()}else if(!event.shiftKey&&index===focusable.length-1){event.preventDefault();focusable[0].focus()}}});mobileNavQuery.addEventListener("change",()=>{if(!mobileNavQuery.matches)setNav(false)});const revealModes=["rise","left","scale"];document.querySelectorAll(".reveal").forEach((el,i)=>el.dataset.reveal=revealModes[i%revealModes.length]);if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));const links=document.getElementById("contact-links");const contactItems=[];if(CONFIG.email){const gmailCompose="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email);contactItems.push(`<a href="${gmailCompose}" target="_blank" rel="noopener noreferrer" aria-label="Write an email to ${CONFIG.email} using Gmail">${CONFIG.email} · Gmail ↗︎</a>`);contactItems.push('<button class="contact-copy" type="button" id="contact-copy-email">Copy email</button>');contactItems.push('<span class="contact-copy-feedback" id="contact-copy-feedback" role="status" aria-live="polite"></span>')}if(CONFIG.linkedin)contactItems.push(`<a href="${CONFIG.linkedin}" target="_blank" rel="noreferrer">LinkedIn ↗︎</a>`);if(CONFIG.resume)contactItems.push(`<a href="${CONFIG.resume}" target="_blank" rel="noreferrer">Résumé ↗︎</a>`);links.innerHTML=contactItems.join("");const copyEmailButton=document.getElementById("contact-copy-email");if(copyEmailButton){copyEmailButton.addEventListener("click",async()=>{const feedback=document.getElementById("contact-copy-feedback");try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(CONFIG.email)}else{const helper=document.createElement("textarea");helper.value=CONFIG.email;helper.setAttribute("readonly","");helper.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(helper);helper.select();const succeeded=document.execCommand("copy");helper.remove();if(!succeeded)throw new Error("Clipboard unavailable")}feedback.textContent="Email copied"}catch(error){feedback.textContent="Copy this address manually: "+CONFIG.email}})}const progressBar=document.getElementById("progress-bar");let progressMax=0;const measureProgress=()=>{progressMax=document.documentElement.scrollHeight-innerHeight};const updateProgress=()=>{const p=progressMax>0?scrollY/progressMax*100:0;progressBar.style.width=p+"%"};addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",()=>{measureProgress();updateProgress()},{passive:true});measureProgress();updateProgress();document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=(el.dataset.count||"0")+(el.dataset.suffix||"")});const runHeroMetrics=()=>document.querySelectorAll("[data-hero-count]").forEach(el=>{el.textContent=(el.dataset.heroCount||"0")+(el.dataset.suffix||"")});const boot=document.getElementById("system-boot");const bootWord=document.getElementById("boot-word");const bootFinal=document.getElementById("boot-final");const bootPercent=document.getElementById("boot-percent");const bootSkip=document.getElementById("boot-skip");const bootSteps=["OBSERVE","STRUCTURE","AUTOMATE","MEASURE","IMPROVE"];const bootSeq=[...document.querySelectorAll("#boot-sequence span")];const bootLines=[...document.querySelectorAll("#boot-sequence i")];let bootTimer=null,bootIndex=0,bootClosing=false;const finishBoot=()=>{if(!boot||boot.classList.contains("done")||bootClosing)return;bootClosing=true;clearTimeout(bootTimer);bootFinal.classList.add("show");bootPercent.textContent="100%";setTimeout(()=>{boot.classList.add("closing");document.body.classList.remove("booting");document.body.classList.add("boot-complete");runHeroMetrics();setTimeout(()=>boot.classList.add("done"),500)},132)};const runBootStep=()=>{if(bootIndex>=bootSteps.length){finishBoot();return}bootWord.classList.remove("enter","exit");void bootWord.offsetWidth;bootWord.textContent=bootSteps[bootIndex];bootWord.classList.add("enter");bootSeq.forEach((el,i)=>el.classList.toggle("active",i===bootIndex));if(bootIndex>0&&bootLines[bootIndex-1])bootLines[bootIndex-1].classList.add("active");bootPercent.textContent=String(Math.round((bootIndex+1)/bootSteps.length*94)).padStart(2,"0")+"%";bootTimer=setTimeout(()=>{bootWord.classList.remove("enter");bootWord.classList.add("exit");bootIndex++;bootTimer=setTimeout(runBootStep,96)},324)};boot?.classList.add("done");document.body.classList.remove("booting");document.body.classList.add("boot-complete");runHeroMetrics();bootSkip?.addEventListener("click",finishBoot);const controlNodes=[...document.querySelectorAll(".control-node")];const controlFlow=document.getElementById("hero-control-flow");const controlLabel=document.getElementById("control-status-label");const controlValue=document.getElementById("control-status-value");const controlStates=[["INPUT RECEIVED","Ready"],["AUTOMATION RUNNING","Processing"],["ASSISTED STEP COMPLETE","Validated"],["ACTION DISPATCHED","Complete"]];let controlIndex=0;const updateControl=idx=>{controlIndex=idx;controlNodes.forEach((n,i)=>n.classList.toggle("active",i===idx));controlFlow?.classList.add("running");if(controlLabel)controlLabel.textContent=controlStates[idx][0];if(controlValue)controlValue.textContent=controlStates[idx][1]};controlNodes.forEach((node,i)=>node.addEventListener("click",()=>updateControl(i)));if(controlNodes.length)setInterval(()=>updateControl((controlIndex+1)%controlNodes.length),2600);const liveNodes=[...document.querySelectorAll(".live-node")];const logRows=[...document.querySelectorAll("#console-log > div")];const runState=document.getElementById("live-run-state");const distribution=document.querySelector(".distribution-demo");let liveIndex=0;const setLiveStep=idx=>{liveIndex=idx;liveNodes.forEach((n,i)=>n.classList.toggle("active",i===idx));logRows.forEach((r,i)=>r.classList.toggle("active",i<=idx));if(runState)runState.textContent=idx===liveNodes.length-1?"COMPLETE":"PROCESSING";distribution?.classList.toggle("dispatched",idx===liveNodes.length-1)};liveNodes.forEach((n,i)=>n.addEventListener("click",()=>setLiveStep(i)));const liveShell=document.getElementById("live-system-shell");if(liveShell&&"IntersectionObserver"in window){let started=false;const lio=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!started){started=true;setInterval(()=>setLiveStep((liveIndex+1)%liveNodes.length),2300)}}),{threshold:.25});lio.observe(liveShell)}const liveTime=document.getElementById("live-time");setInterval(()=>{if(liveTime)liveTime.textContent=(new Date).toLocaleTimeString("en-GB",{hour12:false})},1e3);const signalBoard=document.getElementById("signal-board");const signalMetrics=[...document.querySelectorAll(".signal-metric")];const routeNodes=[...document.querySelectorAll(".route-node")];const signalEvent=document.getElementById("signal-event");const signalDetail=document.getElementById("signal-detail");const signalTime=document.getElementById("signal-time");const signalThroughput=document.getElementById("signal-throughput");const signalStates=[["WORKFLOW RUNNING","Automation routes active","1 / 4"],["BUILD READY","Rapid build completed","2 / 4"],["DATA SYNCED","200K+ rows processed and mapped","3 / 4"],["REPORT DELIVERED","Information routed to decision layer","4 / 4"]];let signalIndex=0,signalStarted=false,signalTimer=null;const setSignalStep=idx=>{signalIndex=idx;signalMetrics.forEach((el,i)=>el.classList.toggle("active",i===idx));routeNodes.forEach((el,i)=>el.classList.toggle("active",i===idx));const s=signalStates[idx];if(signalEvent)signalEvent.textContent=s[0];if(signalDetail)signalDetail.textContent=s[1];if(signalThroughput)signalThroughput.textContent=s[2];if(signalTime){const d=new Date;signalTime.textContent=d.toLocaleTimeString("en-GB",{hour12:false})}};const startSignal=()=>{if(signalStarted)return;signalStarted=true;signalBoard?.classList.add("running");setSignalStep(0);signalTimer=setInterval(()=>setSignalStep((signalIndex+1)%signalMetrics.length),1450)};signalMetrics.forEach((el,i)=>{el.addEventListener("mouseenter",()=>setSignalStep(i));el.addEventListener("click",()=>setSignalStep(i))});if(signalBoard&&"IntersectionObserver"in window){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){startSignal();sio.disconnect()}}),{threshold:.22});sio.observe(signalBoard)}else startSignal();const dialog=document.getElementById("case-dialog"),closeBtn=document.getElementById("case-close");function fillCase(id){const d=caseData[id];if(!d)return;document.getElementById("case-kicker").textContent=d.kicker;document.getElementById("case-title").textContent=d.title;document.getElementById("case-lead").textContent=d.lead;document.getElementById("case-cover-img").src=ASSETS[d.coverAsset];document.getElementById("case-cover-title").textContent=d.coverTitle;document.getElementById("case-cover-caption").textContent=d.coverCaption;document.getElementById("case-context-title").textContent=d.contextTitle;document.getElementById("case-context-copy").textContent=d.contextCopy;document.getElementById("case-facts").innerHTML=Object.entries(d.facts).map(([k,v])=>`<div class="case-fact"><span>${k}</span><b>${v}</b></div>`).join("");document.getElementById("case-ownership").innerHTML=d.ownership.map(([k,v])=>`<div class="ownership"><small>${k}</small><h4>${k}</h4><p>${v}</p></div>`).join("");document.getElementById("case-decisions").innerHTML=d.decisions.map(([k,v])=>`<div class="decision"><small>${k}</small><h4>${k}</h4><p>${v}</p></div>`).join("");document.getElementById("case-architecture").innerHTML=d.architecture.map((x,i)=>`${i?'<span class="arrow">→</span>':""}<button type="button">${x}</button>`).join("");document.getElementById("case-artifacts").innerHTML=d.artifacts.map(([key,cap])=>`<figure class="artifact"><img src="${ASSETS[key]}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join("");document.getElementById("case-before-after").innerHTML=`<div class="ba"><h4>Before</h4><ol>${d.before.map(x=>`<li>${x}</li>`).join("")}</ol></div><div class="ba"><h4>After</h4><ol>${d.after.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;document.getElementById("case-results").innerHTML=d.results.map(([a,b])=>`<div class="result"><small>Evidence / output</small><h4>${a}</h4><p>${b}</p></div>`).join("");document.getElementById("case-lessons").innerHTML=d.lessons.map(x=>`<div class="lesson">${x}</div>`).join("");dialog.showModal();document.body.classList.add("locked");dialog.scrollTop=0}document.querySelectorAll("[data-case]").forEach(btn=>btn.addEventListener("click",()=>fillCase(btn.dataset.case)));const closeCase=()=>{dialog.close();document.body.classList.remove("locked")};closeBtn.addEventListener("click",closeCase);dialog.addEventListener("cancel",e=>{e.preventDefault();closeCase()});dialog.addEventListener("click",e=>{if(e.target===dialog)closeCase()});</script>
+  <script>const CONFIG={email:"thienvunguyen131@gmail.com",linkedin:"",resume:"Nguyen_Thien_Vu_Resume.pdf"};const ASSETS={realscreenshot:"genlogin-workflow.png",portrait:"assets/portrait.webp",landing:"assets/landing.webp",powerauto:"assets/powerauto.webp",checkminus:"assets/checkminus.webp",dashboard:"assets/dashboard.webp",blender:"assets/blender.webp"};ASSETS.genlogin="assets/genlogin.svg";document.querySelectorAll("[data-asset]").forEach(img=>{const key=img.dataset.asset;if(ASSETS[key])img.src=ASSETS[key]});const caseData={genlogin:{kicker:"BROWSER AUTOMATION / CATALOG PIPELINE",title:"From one-hour product entry to under seven minutes.",lead:"One GenLogin pipeline handles image processing, category mapping, AI content and attributes in under 7 minutes per product, scaling to 200+ records/day across parallel profiles.",coverAsset:"genlogin",coverTitle:"Source → Classify → Content → Validate → Publish / Retry",coverCaption:"Workflow architecture mapped from exported GenLogin graphs: data, media, AI content, validation and retry.",contextTitle:"Product updates involve more than filling in a form.",contextCopy:"I built a complete catalog workflow: product intake, image handling, categorization, AI copy, attributes, testing and publishing. One flow cut completion time from about 60 to under 7 minutes. Running browser profiles in parallel delivers 200+ products/day, with failed tasks automatically returning to the retry queue.",facts:{Role:"Automation / Catalog operations",Time:"~60 min → <7 min/product · one flow",DailyThroughput:"200+ complete products/day · concurrent profiles",Exceptions:"24 of 749 observed (3.20%) · automatically re-queued",Graph:"19 exports · 2,489 nodes · 51 JavaScript/Eval actions",DeepDive:"176 nodes · 256 edges · 36 code actions"},ownership:[["Built / configured","Browser graph logic, JavaScript transformations, variable handoffs, conditional checks and practical data-entry steps."],["System context","Back-office product data and AI assistance were connected through browser workflows and intermediate files."],["Runtime results","Single-flow processing: ~60 → <7 minutes/product. Concurrent throughput: 200+ products/day. Retry queue: 24 exceptions across 749 cases (3.20%)."]],decisions:[["Boundary 01","Read product and SKU state before asking an LLM to draft content. Never turn unsupported attributes into asserted product facts."],["Boundary 02","Treat exceptions as recoverable work: isolate failed product state, send tasks back to a queue, retry and preserve logs for diagnosis."],["Boundary 03","Build validation / test paths inside the workflow. Scale through parallel profiles only within API quota, account and host capacity; keep AI output reviewable."]],architecture:["SKU / source data","Images + classification","AI copy + attributes","Validation / test","CMS publish","Retry queue / logs"],artifacts:[["realscreenshot","Real GenLogin App Editor — the ‘up so luong web’ workflow running with live logs (Nov 2026)."],["genlogin","Workflow topology: SKU intake, browser nodes, JavaScript, AI content, conditional routing, validation and retries."]],before:["~60 minutes of entry and completion per product","Four-person team: ~50 descriptions/day, limited to copy-only tasks","Manual recovery when fields, UI states or generated output fail"],after:["Under 7 minutes per product with one automated flow (>88% time reduction)","200+ products/day with concurrent profiles, including images, taxonomy, content and attributes","24/749 observed exceptions (3.20%); failed work is automatically re-queued"],results:[["<7 min","Full product completion in one flow, down from ~60 min"],["200+","Full product records per day across parallel profiles"],["24/749","Exceptions across 749 runs; automatic queue-based retries"],["19 / 2,489","GenLogin workflows / graph nodes"]],lessons:["Design recovery into the workflow: queue failed tasks, preserve state and retry automatically.","Measure the complete task, not just the text field: images, category, description and attributes.","Scale horizontally by increasing browser profiles while balancing API capacity and machine resources."]},commerce:{kicker:"E-COMMERCE SYSTEMS / FEATURED CASE 01",title:"Structuring catalog operations for a growing e-commerce business.",lead:"A connected operating flow for product data, taxonomy, variants, content, publishing and measurement.",coverAsset:"landing",coverTitle:"Product → Taxonomy → Variant → Content → Publishing → Measurement",coverCaption:"The customer-facing page is one visible output. The case study focuses on the operating structure behind product preparation, publishing and measurement.",contextTitle:"Catalog complexity was increasing faster than the process used to manage it.",contextCopy:"The work involved thousands of product records, more than a thousand variants, reusable attribute groups and customer-facing publishing. The challenge was to create enough structure that recurring product work could be operated consistently instead of handled as a series of one-off edits.",facts:{Role:"E-commerce Technology / Web Systems",Scale:"2,000+ records · 1,600+ variants",Structure:"200+ attribute groups · 20 primary filters",Scope:"Catalog → Web → Measurement"},ownership:[["Owned","Catalog structure, taxonomy logic, variant processing, product preparation, selected web implementation and measurement work."],["Collaborated","Campaign content, product/business requirements and customer-facing implementation that depended on multiple teams."],["Boundary","Core commerce infrastructure and broader business outcomes were outside my direct ownership."]],decisions:[["Decision 01","Use reusable catalog rules so classification could be repeated consistently instead of rebuilt product by product."],["Decision 02","Keep product, variant, content and publishing states distinct so each handoff could be checked clearly."],["Decision 03","Include measurement in the implementation flow rather than adding it only after publishing."]],architecture:["Product","Taxonomy","Variant","Content","Price / Inventory","Website","GTM / GA4"],artifacts:[["landing","Customer-facing ANCARAT campaign page: evidence of the publishing layer where structured product and content work reaches customers."],["blender","3D product-visual study: one supporting artifact from the content and premium product-presentation workflow."]],before:["Product updates handled as separate tasks","Classification and variant checks repeated manually","Publishing and measurement treated as downstream work"],after:["Reusable catalog structure","Clearer product-to-variant operating flow","Publishing connected to measurement as one system"],results:[["2,000+","Product records structured"],["1,600+","Variants processed"],["200+","Reusable attribute groups"],["20","Primary filter systems"]],lessons:["Structure the data before automating the process.","Do not turn every exception into a permanent rule.","Measurement works better when it is designed with the publishing flow."]},event:{kicker:"EVENT OPERATIONS / FEATURED CASE 02",title:"Connecting registration, communication and event operations in one flow.",lead:"A repeatable workflow for intake, validation, queue assignment, customer communication, verification and reward handling.",coverAsset:"powerauto",coverTitle:"Form → Processing → Queue → Email → QR → Reward",coverCaption:"A real Power Automate flow showing conditional logic, duplicate checking, queue branches and outbound communication.",contextTitle:"Each registration triggered several small steps that had to stay consistent.",contextCopy:"Registration data had to move through processing, queue assignment, customer communication and on-site operations. The value came from making those handoffs predictable, not from automating one isolated action.",facts:{Role:"Automation / Event Operations",Evidence:"Power Automate + browser workflow",Scope:"Registration → Event",Focus:"Reduce repeated manual handling"},ownership:[["Owned","Workflow logic, conditional branches, queue-related processing, automated communication and operational testing."],["Collaborated","On-site event operations, verification and reward handling that used the outputs of the workflow."],["Boundary","Platform internals and broader event strategy were outside my direct ownership."]],decisions:[["Decision 01","Check duplicate state before continuing so downstream actions are not repeated unnecessarily."],["Decision 02","Branch queue logic by operating condition rather than relying on manual numbering."],["Decision 03","Keep customer communication inside the same flow so status and messaging stay connected."]],architecture:["Registration","Validation","Queue","Email","QR / Check","Reward","Report"],artifacts:[["powerauto","Power Automate workflow with duplicate checks, conditions, queue assignment and email steps."],["checkminus","Browser-automation map used for operational checking across multiple store workflows and spreadsheet outputs."]],before:["Repeated manual handling after each registration","Queue and communication steps depended on operator memory","Status visibility spread across actions"],after:["A repeatable processing flow","Queue and email logic connected to the same workflow","Operational state easier to follow during event use"],results:[["1 connected flow","Registration to operations"],["Queue logic","Handled inside automation"],["Automated email","Tied to workflow state"]],lessons:["Design the handoffs before choosing the automation.","Operational status matters as much as the initial trigger.","A production workflow needs exceptions and fallback paths, not only the happy path."]},bi:{kicker:"DATA & BUSINESS INTELLIGENCE / FEATURED CASE 03",title:"Turning operational data into a usable customer and revenue reporting layer.",lead:"A reporting layer organized around recurring business questions rather than charts for their own sake.",coverAsset:"dashboard",coverTitle:"Raw data → Segmentation → Dashboard → Decision",coverCaption:"A real dealer dashboard with date controls, RFM-style segmentation, inactivity bands and detailed revenue tables.",contextTitle:"Important customer and revenue questions were spread across multiple operational views.",contextCopy:"Revenue alone was not enough. The reporting needed to connect customer and dealer behavior, order activity, recency, cumulative value and operational context in a view that could be read quickly and reused regularly.",facts:{Role:"Data & Business Analytics",Focus:"Revenue + segmentation",Artifact:"Dealer dashboard",Scope:"200K+ rows · 10M+ metrics"},ownership:[["Owned","Metric logic, data mapping, segmentation structure, dashboard organization and reporting workflows."],["Collaborated","Business interpretation and operational questions that shaped which views were useful."],["Boundary","Upstream accounting systems and outcomes outside the reporting scope were not part of my direct ownership."]],decisions:[["Decision 01","Organize the dashboard around recurring questions such as inactivity, value and recency rather than a generic KPI wall."],["Decision 02","Keep segmentation and detailed records in the same workflow so summary and drill-down remain connected."],["Decision 03","Use repeatable mapping logic and date controls so the view supports recurring reporting instead of one-off analysis."]],architecture:["Source data","Mapping","Segmentation","Metrics","Dashboard","Review"],artifacts:[["dashboard","Dealer reporting dashboard with segmentation, inactive bands, filters and detailed revenue data."]],before:["Questions answered across separate views","Harder to compare dealer/customer states consistently","Summary and detailed records disconnected"],after:["One reporting layer for key operating questions","Reusable segmentation logic","Summary blocks connected to detailed records"],results:[["200K+ rows","Structured for reporting logic"],["10M+ metrics","Used across business monitoring"],["Automated reporting","Supports decision visibility"]],lessons:["A dashboard is useful when it supports a recurring decision.","Define segmentation before visualizing it.","Showing less can improve trust when every element maps to a real question."]}};const header=document.getElementById("site-header");addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>16),{passive:true});const menu=document.getElementById("menu-btn"),nav=document.getElementById("nav");const mobileNavQuery=matchMedia("(max-width:720px)");const visibleNavLinks=()=>[...nav.querySelectorAll("a")].filter(a=>getComputedStyle(a).display!=="none");const setNav=(open,restoreFocus=true)=>{open=Boolean(open&&mobileNavQuery.matches);nav.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");document.body.classList.toggle("nav-open",open);if(!open&&restoreFocus&&nav.contains(document.activeElement))menu.focus({preventScroll:true})};menu.addEventListener("click",()=>setNav(!nav.classList.contains("open")));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setNav(false,false)));document.addEventListener("keydown",event=>{if(!nav.classList.contains("open"))return;if(event.key==="Escape"){event.preventDefault();setNav(false);menu.focus({preventScroll:true})}else if(event.key==="Tab"){const focusable=[...visibleNavLinks(),menu];const index=focusable.indexOf(document.activeElement);if(event.shiftKey&&index<=0){event.preventDefault();focusable[focusable.length-1].focus()}else if(!event.shiftKey&&index===focusable.length-1){event.preventDefault();focusable[0].focus()}}});mobileNavQuery.addEventListener("change",()=>{if(!mobileNavQuery.matches)setNav(false)});const revealModes=["rise","left","scale"];document.querySelectorAll(".reveal").forEach((el,i)=>el.dataset.reveal=revealModes[i%revealModes.length]);if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));const links=document.getElementById("contact-links");const contactItems=[];if(CONFIG.email){const gmailCompose="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email);contactItems.push(`<a href="${gmailCompose}" target="_blank" rel="noopener noreferrer" aria-label="Write an email to ${CONFIG.email} using Gmail">${CONFIG.email} · Gmail ↗︎</a>`);contactItems.push('<button class="contact-copy" type="button" id="contact-copy-email">Copy email</button>');contactItems.push('<span class="contact-copy-feedback" id="contact-copy-feedback" role="status" aria-live="polite"></span>')}if(CONFIG.linkedin)contactItems.push(`<a href="${CONFIG.linkedin}" target="_blank" rel="noreferrer">LinkedIn ↗︎</a>`);if(CONFIG.resume)contactItems.push(`<a href="${CONFIG.resume}" target="_blank" rel="noreferrer">Résumé ↗︎</a>`);links.innerHTML=contactItems.join("");const copyEmailButton=document.getElementById("contact-copy-email");if(copyEmailButton){copyEmailButton.addEventListener("click",async()=>{const feedback=document.getElementById("contact-copy-feedback");try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(CONFIG.email)}else{const helper=document.createElement("textarea");helper.value=CONFIG.email;helper.setAttribute("readonly","");helper.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(helper);helper.select();const succeeded=document.execCommand("copy");helper.remove();if(!succeeded)throw new Error("Clipboard unavailable")}feedback.textContent="Email copied"}catch(error){feedback.textContent="Copy this address manually: "+CONFIG.email}})}const progressBar=document.getElementById("progress-bar");let progressMax=0;const measureProgress=()=>{progressMax=document.documentElement.scrollHeight-innerHeight};const updateProgress=()=>{const p=progressMax>0?scrollY/progressMax*100:0;progressBar.style.width=p+"%"};addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",()=>{measureProgress();updateProgress()},{passive:true});measureProgress();updateProgress();document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=(el.dataset.count||"0")+(el.dataset.suffix||"")});let heroMetricsPlayed=false;const runHeroMetrics=()=>{if(heroMetricsPlayed)return;heroMetricsPlayed=true;document.querySelectorAll("[data-hero-count]").forEach((el,index)=>{const end=parseInt(el.dataset.heroCount||"0",10);const suffix=el.dataset.suffix||"";setTimeout(()=>{const start=performance.now(),duration=1250+index*100;const tick=now=>{const t=Math.min((now-start)/duration,1),eased=1-Math.pow(1-t,4);el.textContent=Math.round(end*eased)+suffix;if(t<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},index*110)})};const boot=document.getElementById("system-boot");const bootWord=document.getElementById("boot-word");const bootFinal=document.getElementById("boot-final");const bootPercent=document.getElementById("boot-percent");const bootSkip=document.getElementById("boot-skip");const bootSteps=["OBSERVE","STRUCTURE","AUTOMATE","MEASURE","IMPROVE"];const bootSeq=[...document.querySelectorAll("#boot-sequence span")];const bootLines=[...document.querySelectorAll("#boot-sequence i")];let bootTimer=null,bootIndex=0,bootClosing=false;const finishBoot=()=>{if(!boot||boot.classList.contains("done")||bootClosing)return;bootClosing=true;clearTimeout(bootTimer);bootFinal.classList.add("show");bootPercent.textContent="100%";setTimeout(()=>{boot.classList.add("closing");document.body.classList.remove("booting");document.body.classList.add("boot-complete");runHeroMetrics();setTimeout(()=>boot.classList.add("done"),500)},132)};const runBootStep=()=>{if(bootIndex>=bootSteps.length){finishBoot();return}bootWord.classList.remove("enter","exit");void bootWord.offsetWidth;bootWord.textContent=bootSteps[bootIndex];bootWord.classList.add("enter");bootSeq.forEach((el,i)=>el.classList.toggle("active",i===bootIndex));if(bootIndex>0&&bootLines[bootIndex-1])bootLines[bootIndex-1].classList.add("active");bootPercent.textContent=String(Math.round((bootIndex+1)/bootSteps.length*94)).padStart(2,"0")+"%";bootTimer=setTimeout(()=>{bootWord.classList.remove("enter");bootWord.classList.add("exit");bootIndex++;bootTimer=setTimeout(runBootStep,96)},324)};if(matchMedia("(prefers-reduced-motion: reduce)").matches){boot?.classList.add("done");document.body.classList.remove("booting");document.body.classList.add("boot-complete");runHeroMetrics()}else{document.body.classList.add("booting");setTimeout(runBootStep,120)}bootSkip?.addEventListener("click",finishBoot);const controlNodes=[...document.querySelectorAll(".control-node")];const controlFlow=document.getElementById("hero-control-flow");const controlLabel=document.getElementById("control-status-label");const controlValue=document.getElementById("control-status-value");const controlStates=[["INPUT RECEIVED","Ready"],["AUTOMATION RUNNING","Processing"],["ASSISTED STEP COMPLETE","Validated"],["ACTION DISPATCHED","Complete"]];let controlIndex=0;const updateControl=idx=>{controlIndex=idx;controlNodes.forEach((n,i)=>n.classList.toggle("active",i===idx));controlFlow?.classList.add("running");if(controlLabel)controlLabel.textContent=controlStates[idx][0];if(controlValue)controlValue.textContent=controlStates[idx][1]};controlNodes.forEach((node,i)=>node.addEventListener("click",()=>updateControl(i)));if(controlNodes.length)setInterval(()=>updateControl((controlIndex+1)%controlNodes.length),2600);const liveNodes=[...document.querySelectorAll(".live-node")];const logRows=[...document.querySelectorAll("#console-log > div")];const runState=document.getElementById("live-run-state");const distribution=document.querySelector(".distribution-demo");let liveIndex=0;const setLiveStep=idx=>{liveIndex=idx;liveNodes.forEach((n,i)=>n.classList.toggle("active",i===idx));logRows.forEach((r,i)=>r.classList.toggle("active",i<=idx));if(runState)runState.textContent=idx===liveNodes.length-1?"COMPLETE":"PROCESSING";distribution?.classList.toggle("dispatched",idx===liveNodes.length-1)};liveNodes.forEach((n,i)=>n.addEventListener("click",()=>setLiveStep(i)));const liveShell=document.getElementById("live-system-shell");if(liveShell&&"IntersectionObserver"in window){let started=false;const lio=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!started){started=true;setInterval(()=>setLiveStep((liveIndex+1)%liveNodes.length),2300)}}),{threshold:.25});lio.observe(liveShell)}const liveTime=document.getElementById("live-time");setInterval(()=>{if(liveTime)liveTime.textContent=(new Date).toLocaleTimeString("en-GB",{hour12:false})},1e3);const signalBoard=document.getElementById("signal-board");const signalMetrics=[...document.querySelectorAll(".signal-metric")];const routeNodes=[...document.querySelectorAll(".route-node")];const signalEvent=document.getElementById("signal-event");const signalDetail=document.getElementById("signal-detail");const signalTime=document.getElementById("signal-time");const signalThroughput=document.getElementById("signal-throughput");const signalStates=[["WORKFLOW RUNNING","Automation routes active","1 / 4"],["BUILD READY","Rapid build completed","2 / 4"],["DATA SYNCED","200K+ rows processed and mapped","3 / 4"],["REPORT DELIVERED","Information routed to decision layer","4 / 4"]];let signalIndex=0,signalStarted=false,signalTimer=null;const setSignalStep=idx=>{signalIndex=idx;signalMetrics.forEach((el,i)=>el.classList.toggle("active",i===idx));routeNodes.forEach((el,i)=>el.classList.toggle("active",i===idx));const s=signalStates[idx];if(signalEvent)signalEvent.textContent=s[0];if(signalDetail)signalDetail.textContent=s[1];if(signalThroughput)signalThroughput.textContent=s[2];if(signalTime){const d=new Date;signalTime.textContent=d.toLocaleTimeString("en-GB",{hour12:false})}};const startSignal=()=>{if(signalStarted)return;signalStarted=true;signalBoard?.classList.add("running");setSignalStep(0);signalTimer=setInterval(()=>setSignalStep((signalIndex+1)%signalMetrics.length),1450)};signalMetrics.forEach((el,i)=>{el.addEventListener("mouseenter",()=>setSignalStep(i));el.addEventListener("click",()=>setSignalStep(i))});if(signalBoard&&"IntersectionObserver"in window){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){startSignal();sio.disconnect()}}),{threshold:.22});sio.observe(signalBoard)}else startSignal();const dialog=document.getElementById("case-dialog"),closeBtn=document.getElementById("case-close");function fillCase(id){const d=caseData[id];if(!d)return;document.getElementById("case-kicker").textContent=d.kicker;document.getElementById("case-title").textContent=d.title;document.getElementById("case-lead").textContent=d.lead;document.getElementById("case-cover-img").src=ASSETS[d.coverAsset];document.getElementById("case-cover-title").textContent=d.coverTitle;document.getElementById("case-cover-caption").textContent=d.coverCaption;document.getElementById("case-context-title").textContent=d.contextTitle;document.getElementById("case-context-copy").textContent=d.contextCopy;document.getElementById("case-facts").innerHTML=Object.entries(d.facts).map(([k,v])=>`<div class="case-fact"><span>${k}</span><b>${v}</b></div>`).join("");document.getElementById("case-ownership").innerHTML=d.ownership.map(([k,v])=>`<div class="ownership"><small>${k}</small><h4>${k}</h4><p>${v}</p></div>`).join("");document.getElementById("case-decisions").innerHTML=d.decisions.map(([k,v])=>`<div class="decision"><small>${k}</small><h4>${k}</h4><p>${v}</p></div>`).join("");document.getElementById("case-architecture").innerHTML=d.architecture.map((x,i)=>`${i?'<span class="arrow">→</span>':""}<button type="button">${x}</button>`).join("");document.getElementById("case-artifacts").innerHTML=d.artifacts.map(([key,cap])=>`<figure class="artifact"><img src="${ASSETS[key]}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join("");document.getElementById("case-before-after").innerHTML=`<div class="ba"><h4>Before</h4><ol>${d.before.map(x=>`<li>${x}</li>`).join("")}</ol></div><div class="ba"><h4>After</h4><ol>${d.after.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;document.getElementById("case-results").innerHTML=d.results.map(([a,b])=>`<div class="result"><small>Evidence / output</small><h4>${a}</h4><p>${b}</p></div>`).join("");document.getElementById("case-lessons").innerHTML=d.lessons.map(x=>`<div class="lesson">${x}</div>`).join("");dialog.showModal();document.body.classList.add("locked");dialog.scrollTop=0}document.querySelectorAll("[data-case]").forEach(btn=>btn.addEventListener("click",()=>fillCase(btn.dataset.case)));const closeCase=()=>{dialog.close();document.body.classList.remove("locked")};closeBtn.addEventListener("click",closeCase);dialog.addEventListener("cancel",e=>{e.preventDefault();closeCase()});dialog.addEventListener("click",e=>{if(e.target===dialog)closeCase()});</script>
 
 <script>(function(){const grid=document.getElementById("ops-step-grid-live");if(!grid)return;const steps=[...grid.querySelectorAll(".ops-step")];const line=document.getElementById("ops-flow-progress");const dot=document.getElementById("ops-flow-dot");const flowLine=grid.querySelector(".ops-flow-line");let index=0,timer=null;function mobile(){return matchMedia("(max-width:720px)").matches}function update(i){index=i;steps.forEach((step,n)=>step.classList.toggle("is-active",n===i));if(mobile()){const step=steps[i];const lineTop=flowLine?flowLine.offsetTop:18;const targetY=step.offsetTop+Math.min(28,step.offsetHeight*.32)-lineTop;const safeY=Math.max(0,targetY);line.style.width="1px";line.style.height=safeY+"px";dot.style.left="50%";dot.style.top=safeY+"px"}else{const pct=steps.length>1?i/(steps.length-1)*100:0;line.style.height="1px";line.style.width=pct+"%";dot.style.top="50%";dot.style.left=pct+"%"}}function stop(){if(timer){clearInterval(timer);timer=null}}function start(){stop();timer=setInterval(()=>update((index+1)%steps.length),1900)}steps.forEach((step,i)=>{step.addEventListener("mouseenter",()=>{update(i);stop()});step.addEventListener("mouseleave",start);step.addEventListener("focus",()=>{update(i);stop()});step.addEventListener("blur",start);step.addEventListener("click",()=>update(i));step.addEventListener("touchstart",()=>{update(i);stop()},{passive:true})});if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){requestAnimationFrame(()=>update(index));start()}else{stop()}})},{threshold:.25});observer.observe(grid)}else{update(0);start()}addEventListener("resize",()=>requestAnimationFrame(()=>update(index)),{passive:true})})();</script>
 
@@ -836,7 +1159,7 @@ a[href^="https://mail.google.com"]:hover,a[href="#workflow-index"]:hover{opacity
 
 
 
-<script>(function initWorkIndex(){const root=document.getElementById("work-index");if(!root||root.dataset.ready==="1")return;root.dataset.ready="1";const items=[...root.querySelectorAll(".work-index-item")];const count=document.getElementById("work-index-count");const targets=items.map(item=>document.getElementById(item.dataset.target));let activeIndex=-1;let ticking=false;function setActive(index){const safe=Math.max(0,Math.min(items.length-1,index));if(safe===activeIndex)return;activeIndex=safe;items.forEach((item,i)=>{const active=i===safe;item.classList.toggle("active",active);if(active)item.setAttribute("aria-current","step");else item.removeAttribute("aria-current")});if(count)count.textContent=String(safe+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0")}function update(){ticking=false;const probe=window.scrollY+window.innerHeight*.42;let next=0;targets.forEach((section,i)=>{if(section&&probe>=section.offsetTop)next=i});setActive(next)}function requestUpdate(){if(ticking)return;ticking=true;requestAnimationFrame(update)}items.forEach((item,i)=>{item.addEventListener("click",()=>{const section=targets[i];if(!section)return;setActive(i);section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})})});addEventListener("scroll",requestUpdate,{passive:true});addEventListener("resize",requestUpdate,{passive:true});update()})();</script>
+<script>(function initWorkIndex(){if(document.querySelector(".tv-page"))return;const root=document.getElementById("work-index");if(!root||root.dataset.ready==="1")return;root.dataset.ready="1";const items=[...root.querySelectorAll(".work-index-item")];const count=document.getElementById("work-index-count");const targets=items.map(item=>document.getElementById(item.dataset.target));let activeIndex=-1;let ticking=false;function setActive(index){const safe=Math.max(0,Math.min(items.length-1,index));if(safe===activeIndex)return;activeIndex=safe;items.forEach((item,i)=>{const active=i===safe;item.classList.toggle("active",active);if(active)item.setAttribute("aria-current","step");else item.removeAttribute("aria-current")});if(count)count.textContent=String(safe+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0")}function update(){ticking=false;const probe=window.scrollY+window.innerHeight*.42;let next=0;targets.forEach((section,i)=>{if(section&&probe>=section.offsetTop)next=i});setActive(next)}function requestUpdate(){if(ticking)return;ticking=true;requestAnimationFrame(update)}items.forEach((item,i)=>{item.addEventListener("click",()=>{const section=targets[i];if(!section)return;setActive(i);section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})})});addEventListener("scroll",requestUpdate,{passive:true});addEventListener("resize",requestUpdate,{passive:true});update()})();</script>
 
 
 
@@ -1388,5 +1711,260 @@ setTimeout(flush,4000);var t;window.addEventListener("scroll",function(){clearTi
 
 
 
+
+<script id="tv-page-controller">
+(()=>{'use strict';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const pageNodes=[...document.querySelectorAll('#top > .tv-page')];
+ const pages=new Map(pageNodes.map(page=>[page.dataset.view,page]));
+ if(!pages.size)return;
+ const titles={home:'OVERVIEW.',systems:'SYSTEMS.',work:'CASE STUDIES.',experience:'EXPERIENCE.',direction:'DIRECTION.',contact:"LET'S CONNECT."};
+ const titleText={home:'Overview',systems:'Systems',work:'Case Studies',experience:'Experience',direction:'Direction',contact:'Contact'};
+ const transition=document.getElementById('tv-page-transition');
+ const transitionLabel=document.getElementById('tv-page-transition-label');
+ const status=document.getElementById('tv-page-status');
+ const navLinks=[...document.querySelectorAll('#nav a[data-page]')];
+ const indexRoot=document.getElementById('work-index');
+ const indexItems=indexRoot?[...indexRoot.querySelectorAll('.work-index-item[data-target]')]:[];
+ const indexCount=document.getElementById('work-index-count');
+ const indexTargets=indexItems.map(item=>document.getElementById(item.dataset.target));
+ const fallbackIndex={home:0,systems:1,work:3,experience:3,direction:4,contact:4};
+ let active='home',busy=false,queued=null,transitionTimer=[];
+ const currentPage=()=>pages.get(active);
+ const targetPage=target=>target?.closest('.tv-page')?.dataset.view||'home';
+ const decodeHash=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(_){return location.hash.slice(1)}};
+ const closeMenu=()=>{const nav=document.getElementById('nav'),btn=document.getElementById('menu-btn');nav?.classList.remove('open');btn?.setAttribute('aria-expanded','false');document.body.classList.remove('nav-open')};
+ const setIndex=(index)=>{if(!indexItems.length)return;const safe=Math.max(0,Math.min(indexItems.length-1,index));indexItems.forEach((item,i)=>{const on=i===safe;item.classList.toggle('active',on);if(on)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')});if(indexCount)indexCount.textContent=String(safe+1).padStart(2,'0')+' / '+String(indexItems.length).padStart(2,'0')};
+ const updateIndex=()=>{const page=currentPage();if(!page||!indexItems.length)return;const visible=indexTargets.map((target,i)=>({target,index:i})).filter(x=>x.target&&x.target.closest('.tv-page')===page);if(!visible.length){setIndex(fallbackIndex[active]??0);return;}const probe=scrollY+innerHeight*.42;let chosen=visible[0].index;for(const item of visible){if(probe>=item.target.getBoundingClientRect().top+scrollY)chosen=item.index;}setIndex(chosen)};
+ const updateNav=()=>{navLinks.forEach(link=>{const on=link.dataset.page===active;link.classList.toggle('tv-page-current',on);if(on)link.setAttribute('aria-current','page');else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current')})};
+ const announce=()=>{if(status){status.hidden=false;status.textContent='Showing '+titleText[active]+' page.'}};
+ const scrollTarget=(target)=>{if(!target)return;const header=document.getElementById('site-header')?.getBoundingClientRect().height||0;const top=Math.max(0,target.getBoundingClientRect().top+scrollY-header-12);window.scrollTo({top,behavior:reduce.matches?'auto':'smooth'})};
+ const activate=(id,targetId=null,topMode=false)=>{
+  if(!pages.has(id))id='home';
+  active=id;document.body.dataset.activePage=id;
+  pageNodes.forEach(page=>{const on=page.dataset.view===id;page.hidden=!on;page.inert=!on;page.setAttribute('aria-hidden',String(!on));page.classList.remove('tv-enter')});
+  closeMenu();updateNav();window.dispatchEvent(new CustomEvent('tv:pagechange',{detail:{id}}));
+  document.title='Nguyen Thien Vu | '+titleText[id]+' — Business Systems & Automation';
+  window.scrollTo({top:0,behavior:'auto'});
+  const page=pages.get(id);
+  requestAnimationFrame(()=>{
+   page.classList.remove('tv-enter');void page.offsetWidth;page.classList.add('tv-enter');
+   if(targetId&&!topMode&&targetId!=='top'){const target=document.getElementById(targetId);if(target&&target.closest('.tv-page')===page)scrollTarget(target)}
+   updateIndex();window.dispatchEvent(new Event('resize'));
+  });
+  announce();
+ };
+ const replayCurrent=()=>{const page=currentPage();if(!page)return;window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});page.classList.remove('tv-enter');void page.offsetWidth;page.classList.add('tv-enter')};
+ const navigate=(id,targetId=null,record=true,hash=null,topMode=false)=>{
+  if(!pages.has(id))return;
+  closeMenu();
+  if(busy){queued={id,targetId,record,hash,topMode};return;}
+  if(record&&hash&&location.hash!==hash)history.pushState(null,'',hash);
+  if(id===active){if(topMode)replayCurrent();else if(targetId&&targetId!=='top')scrollTarget(document.getElementById(targetId));updateIndex();return;}
+  if(reduce.matches){activate(id,targetId,topMode);return;}
+  busy=true;transitionTimer.forEach(clearTimeout);transitionTimer=[];
+  if(transitionLabel)transitionLabel.innerHTML=(titles[id]||'PORTFOLIO.').replace(/\.$/,'')+'<span>.</span>';
+  transition?.classList.remove('is-active');void transition?.offsetWidth;transition?.classList.add('is-active');transition?.setAttribute('aria-hidden','false');
+  transitionTimer.push(setTimeout(()=>activate(id,targetId,topMode),385));
+  transitionTimer.push(setTimeout(()=>{transition?.classList.remove('is-active');transition?.setAttribute('aria-hidden','true');busy=false;if(queued){const next=queued;queued=null;navigate(next.id,next.targetId,next.record,next.hash,next.topMode)}},890));
+ };
+ const modified=e=>e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey;
+ document.addEventListener('click',e=>{
+  if(modified(e))return;
+  const pageLink=e.target.closest('a[data-page]');
+  if(pageLink&&pages.has(pageLink.dataset.page)){
+   e.preventDefault();e.stopImmediatePropagation();
+   navigate(pageLink.dataset.page,null,true,pageLink.getAttribute('href')||'#top',true);return;
+  }
+  const link=e.target.closest('a[href^="#"]');
+  if(!link||link.closest('#case-dialog,#glx,#aim-shell,#code-lab-shell'))return;
+  const hash=link.getAttribute('href');if(!hash||hash==='#')return;
+  let id;try{id=decodeURIComponent(hash.slice(1))}catch(_){return}const target=document.getElementById(id);if(!target)return;
+  const page=target.id==='top'?'home':targetPage(target);
+  if(page!==active){e.preventDefault();e.stopImmediatePropagation();navigate(page,id==='top'?null:id,true,hash,id==='top');}
+ },true);
+ document.addEventListener('click',e=>{
+  const item=e.target.closest('.work-index-item[data-target]');if(!item)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const id=item.dataset.target,target=document.getElementById(id);if(!target)return;
+  const page=targetPage(target);navigate(page,id,true,'#'+id,false);
+ },true);
+ const syncLocation=()=>{
+  const id=decodeHash();const target=id?document.getElementById(id):null;const page=target?(target.id==='top'?'home':targetPage(target)):'home';
+  if(page!==active)navigate(page,id&&id!=='top'?id:null,false,location.hash||null,!id||id==='top');
+  else if(id==='top'||!id)replayCurrent();
+  else if(target)scrollTarget(target);
+ };
+ window.addEventListener('popstate',syncLocation);window.addEventListener('hashchange',()=>{if(!busy)syncLocation()});
+ window.addEventListener('scroll',updateIndex,{passive:true});window.addEventListener('resize',updateIndex,{passive:true});
+ const initialHash=decodeHash(),initialTarget=initialHash?document.getElementById(initialHash):null;
+ const initialPage=initialTarget?(initialTarget.id==='top'?'home':targetPage(initialTarget)):'home';
+ activate(initialPage,initialHash&&initialHash!=='top'?initialHash:null,!initialHash||initialHash==='top');
+})();
+</script>
+<script id="tv-ink-wrap">
+(()=>{'use strict';
+ const headings=document.querySelectorAll('#top h1,#top h2,#top h3');
+ headings.forEach(el=>{
+  el.setAttribute('data-ink','');
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode(node){if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(node.parentElement?.closest('.ink-word,svg,script,style,button,a'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+  const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
+  textNodes.forEach(node=>{const fragment=document.createDocumentFragment();for(const part of node.nodeValue.split(/(\s+)/)){if(!part)continue;if(/^\s+$/.test(part)){fragment.append(document.createTextNode(part));}else{const span=document.createElement('span');span.className='ink-word';span.textContent=part;fragment.append(span);}}node.replaceWith(fragment)});
+ });
+})();
+</script>
+
+<script id="tv-liquid-ink">
+/* Liquid ink: frame-rate independent damped flow, continuous multi-source color field. */
+(()=>{'use strict';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const supported=CSS.supports('background-clip','text')||CSS.supports('-webkit-background-clip','text');
+ if(!supported)return;
+ const ink=new Map(), art=new Map(), touch=new Map();
+ const maxWaves=5, maxTrails=5;
+ let hover=null, hoverArt=null, raf=0, last=0, geometryDirty=false;
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+ const approach=(x,y,dt,tau)=>y+(x-y)*Math.exp(-dt/tau);
+ const rnd=n=>Math.round(n*10)/10;
+ const rgba=(c,a)=>`rgba(${c.join(',')},${clamp(a,0,1).toFixed(3)})`;
+ const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+ const inView=el=>el.isConnected&&!el.closest('[hidden]')&&el.getClientRects().length>0;
+ function measure(s){
+   const r=s.el.getBoundingClientRect(),pad=12;
+   s.rect={left:r.left+scrollX-pad,top:r.top+scrollY-pad,w:r.width+pad*2,h:r.height+pad*2};
+   // Compute colors before enabling the background layer. The actual color is never changed.
+   for(const w of s.words){const b=w.getBoundingClientRect();w.style.setProperty('--liquid-base',getComputedStyle(w).color);w.style.setProperty('--liquid-offset-x',`${rnd(s.rect.left-b.left-scrollX)}px`);w.style.setProperty('--liquid-offset-y',`${rnd(s.rect.top-b.top-scrollY)}px`)}
+   s.el.style.setProperty('--liquid-width',`${rnd(s.rect.w)}px`);s.el.style.setProperty('--liquid-height',`${rnd(s.rect.h)}px`);
+   s.radius=clamp(parseFloat(getComputedStyle(s.el).fontSize)*1.42,85,245);
+   const c=getComputedStyle(s.words[0]||s.el).color.match(/[\d.]+/g)?.map(Number)||[125,24,64];
+   const light=.2126*c[0]+.7152*c[1]+.0722*c[2]>145;
+   s.palette=light?[[231,194,125],[160,0,36],[245,232,208],[122,0,25]]:[[160,0,36],[122,0,25],[231,194,125],[84,0,18]];
+ }
+ function getInk(el,x,y){
+   let s=ink.get(el);if(s)return s;
+   s={el,words:[...el.querySelectorAll('.ink-word')],rect:null,radius:100,palette:[],x:x+scrollX,y:y+scrollY,tx:x+scrollX,ty:y+scrollY,amp:0,target:0,trail:[],waves:[],vx:0,vy:0,phase:0,lastStamp:0};
+   for(let i=0;i<maxTrails;i++)s.trail.push({x:s.x,y:s.y});
+   measure(s);ink.set(el,s);return s;
+ }
+ function setPoint(s,x,y){s.tx=x+scrollX;s.ty=y+scrollY;}
+ function enter(el,x,y){if(hover&&hover.el!==el)hover.target=0;
+   if(!el){hover=null;wake();return;}hover=getInk(el,x,y);setPoint(hover,x,y);hover.target=1;wake();}
+ function leave(){if(hover)hover.target=0;hover=null;if(hoverArt)hoverArt.target=0;hoverArt=null;wake();}
+ function artPoint(el,x,y){
+   if(hoverArt&&hoverArt.el!==el)hoverArt.target=0;
+   if(!el){hoverArt=null;return;}
+   let s=art.get(el);if(!s){s={el,x:0,y:0,tx:0,ty:0,amp:0,target:0};art.set(el,s);}
+   let r=el.getBoundingClientRect();s.tx=clamp((x-r.left)/r.width-.5,-.5,.5)*13;s.ty=clamp((y-r.top)/r.height-.5,-.5,.5)*13;s.target=1;hoverArt=s;wake();
+ }
+ function pulse(el,x,y,strength=1){let s=getInk(el,x,y);let px=x+scrollX,py=y+scrollY;let far=Math.hypot(Math.max(Math.abs(px-s.rect.left),Math.abs(px-s.rect.left-s.rect.w)),Math.max(Math.abs(py-s.rect.top),Math.abs(py-s.rect.top-s.rect.h)));
+   s.waves.push({x:px,y:py,t:0,max:Math.min(far+100,1300),strength,seed:Math.random()*Math.PI*2});if(s.waves.length>maxWaves)for(const old of s.waves.slice(0,-maxWaves))old.retire=true;
+   wake();return s;
+ }
+ function blob(x,y,rx,ry,col,a,soft=.55){return `radial-gradient(ellipse ${rnd(rx)}px ${rnd(ry)}px at ${rnd(x)}px ${rnd(y)}px,${rgba(col,a)} 0%,${rgba(col,a*.66)} ${Math.round(soft*100)}%,${rgba(col,a*.12)} 83%,${rgba(col,0)} 100%)`;}
+ function ring(x,y,r,aspect,col,a,width){const inner=Math.max(0,r-width),end=r+width*1.25;return `radial-gradient(ellipse ${rnd(end)}px ${rnd(end*aspect)}px at ${rnd(x)}px ${rnd(y)}px,${rgba(col,0)} ${rnd(inner/end*100)}%,${rgba(col,a*.72)} ${rnd(Math.max(inner,r-width*.35)/end*100)}%,${rgba(col,a)} ${rnd(r/end*100)}%,${rgba(col,a*.12)} 91%,${rgba(col,0)} 100%)`;}
+ function advance(s,dt){
+   const beforeX=s.x,beforeY=s.y;
+   // A gently lagging head, followed by a chain of differently damped ink droplets.
+   if(s.target===0&&s.amp>.025){s.tx+=clamp(s.vx*dt*.26,-8,8);s.ty+=clamp(s.vy*dt*.26,-8,8);}
+   s.x=approach(s.x,s.tx,dt,68);s.y=approach(s.y,s.ty,dt,68);
+   s.vx=approach(s.vx,(s.x-beforeX)/dt,dt,75);s.vy=approach(s.vy,(s.y-beforeY)/dt,dt,75);
+   s.amp=approach(s.amp,s.target,dt,s.target>s.amp?78:230);
+   s.phase+=dt*.0022;
+   for(let i=0;i<s.trail.length;i++){const p=s.trail[i],lead=i?s.trail[i-1]:s;p.x=approach(p.x,lead.x,dt,44+i*15);p.y=approach(p.y,lead.y,dt,44+i*15);}
+   for(const w of s.waves){w.t+=dt;if(w.retire)w.strength=approach(w.strength,0,dt,100)}
+   s.waves=s.waves.filter(w=>w.t<1400&&w.strength>.006);
+ }
+ // Rasterize a low-resolution domain-warped ink surface, then sample the same surface through every glyph.
+ // The grid never touches layout; bilinear interpolation keeps the curves soft at display resolution.
+ function liquidTexture(s){
+   const R=s.radius,L=s.rect.left,T=s.rect.top,W=s.rect.w,H=s.rect.h;
+   const res=clamp(Math.ceil(Math.max(W,H)/6),60,155),scale=res/Math.max(W,H),nx=Math.max(8,Math.round(W*scale)),ny=Math.max(8,Math.round(H*scale));
+   if(!s.surface||s.surface.width!==nx||s.surface.height!==ny){
+     s.surface=document.createElement('canvas');s.surface.width=nx;s.surface.height=ny;
+     s.ctx=s.surface.getContext('2d',{alpha:true});if(!s.ctx)return null;s.pixels=s.ctx.createImageData(nx,ny);
+   }
+   if(!s.ctx)return null;
+   let data=s.pixels.data,phase=s.phase,p=s.palette,amp=s.amp,flow=clamp(Math.hypot(s.vx,s.vy)*.85,0,1);
+   const sources=[];
+   if(amp>.003){
+     sources.push([s.x-L,s.y-T,R*.72*(1+flow*.35),R*.62,1.0]);
+     for(let i=0;i<s.trail.length;i++){let q=s.trail[i];sources.push([q.x-L+Math.sin(phase+i*.9)*R*.12,q.y-T+Math.cos(phase+i*.8)*R*.115,R*(.89-i*.065),R*(.67-i*.045),.68-i*.067]);}
+   }
+   const waves=s.waves.map(w=>{let t=w.t/1400,rad=12+w.max*(1-Math.pow(1-t,1.55)),fade=(1-smooth((t-.38)/.62))*smooth(t/.07)*w.strength;return [w.x-L,w.y-T,rad,clamp(R*.31+rad*.055,22,100),fade,w.seed]});
+   // Coherent spatial warp: two low-frequency streams carry pigment around the trail.
+   let ax=new Float32Array(nx),ay=new Float32Array(nx),bx=new Float32Array(ny),by=new Float32Array(ny);
+   const f=1/Math.max(55,R*.65);
+   for(let i=0;i<nx;i++){let x=(i+.5)*W/nx;ax[i]=Math.sin(x*f*1.55-phase*.9);ay[i]=Math.cos(x*f*.95+phase*.64);}
+   for(let j=0;j<ny;j++){let y=(j+.5)*H/ny;bx[j]=Math.sin(y*f*1.6+phase*.85);by[j]=Math.cos(y*f*.9-phase*.75);}
+   for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++,k+=4){
+     let x=(i+.5)*W/nx,y=(j+.5)*H/ny,dx=x+R*(.24*bx[j]+.13*ay[i]*by[j]),dy=y+R*(.20*ax[i]+.12*bx[j]*ay[i]);
+     let density=0,peak=0;
+     for(let a of sources){let u=(dx-a[0])/a[2],v=(dy-a[1])/a[3],v2=1-(u*u+v*v);if(v2>0){let d=v2*v2*a[4];density+=d;peak=Math.max(peak,d);}}
+     // A marbled ribbon bends across the flowing pigment instead of drawing a static round highlight.
+     let blend=clamp(density*.8,0,1),fold=.5+.5*Math.sin((dx-dy*.77)*f*2.1+phase*1.35+bx[j]*1.8+ay[i]*.8),sheen=Math.pow(fold,4)*.74;
+     let a=clamp(blend*amp*1.15,0,.96),m=clamp(.26+fold*.52+peak*.19,0,1);
+     let red=p[1][0]*(1-m)+p[0][0]*m,green=p[1][1]*(1-m)+p[0][1]*m,blue=p[1][2]*(1-m)+p[0][2]*m;
+     red=red*(1-sheen)+p[2][0]*sheen;green=green*(1-sheen)+p[2][1]*sheen;blue=blue*(1-sheen)+p[2][2]*sheen;
+     // Each impulse has a wobbled leading crest and a softer trailing wake. Overlapping impulses composite.
+     for(let w of waves){let u=dx-w[0],v=(dy-w[1])*1.08,dist=Math.sqrt(u*u+v*v),z=(dist-w[2])/w[3],crest=1-z*z;if(crest<=0)continue;
+       let wa=crest*crest*w[4]*.92,wm=clamp(.52+z*.35+.14*fold,0,1),rr=p[1][0]*(1-wm)+p[2][0]*wm,gg=p[1][1]*(1-wm)+p[2][1]*wm,bb=p[1][2]*(1-wm)+p[2][2]*wm;
+       let out=wa+a*(1-wa);if(out>.0001){red=(rr*wa+red*a*(1-wa))/out;green=(gg*wa+green*a*(1-wa))/out;blue=(bb*wa+blue*a*(1-wa))/out;a=out;}
+     }
+     data[k]=red;data[k+1]=green;data[k+2]=blue;data[k+3]=Math.round(a*255);
+   }
+   s.ctx.putImageData(s.pixels,0,0);
+   return `url("${s.surface.toDataURL('image/png')}")`;
+ }
+
+ function paint(s){
+   let texture=liquidTexture(s);if(texture){s.el.style.setProperty('--liquid-field',texture);if(!s.el.classList.contains('liquid-live'))s.el.classList.add('liquid-live');return;}
+   const p=s.palette,r=s.radius,L=s.rect.left,T=s.rect.top,amp=s.amp,sp=clamp(Math.hypot(s.vx,s.vy)*.9,0,1),layers=[];
+   // Each tap adds an expanding, asymmetric pair of transparent rings. They overlap rather than replacing hover.
+   for(const w of [...s.waves].reverse()){
+     let t=w.t/1400,fade=(1-smooth((t-.43)/.57))*smooth(t/.07)*w.strength,rad=16+w.max*(1-Math.pow(1-t,1.65)),width=clamp(r*.28+rad*.045,23,85),stretch=.82+.07*Math.sin(w.seed+t*5);
+     if(fade>.004){layers.push(ring(w.x-L+Math.sin(w.seed+t*4)*rad*.035,w.y-T,rad,stretch,p[2],fade*.78,width));layers.push(ring(w.x-L,w.y-T+Math.cos(w.seed+t*4)*rad*.045,Math.max(8,rad-width*.85),1.05,p[1],fade*.55,width*1.15));}
+   }
+   if(amp>.003){
+     const x=s.x-L,y=s.y-T,t=s.phase,stretch=1+sp*.42;
+     // A light core and offset, breathing lobes create an uneven flowing ink edge, not a hard circular highlight.
+     layers.push(blob(x+Math.sin(t*1.3)*r*.13,y+Math.cos(t*.9)*r*.09,r*.58*stretch,r*.39,p[2],amp*.92,.34));
+     layers.push(blob(x-r*.18+Math.cos(t)*r*.18,y+r*.15,r*.98,r*.63*stretch,p[0],amp*.9,.46));
+     layers.push(blob(x+r*.28,y-r*.17+Math.sin(t)*r*.14,r*.85,r*.73,p[1],amp*.85,.47));
+     for(let i=0;i<s.trail.length;i++){const q=s.trail[i];let a=amp*(.54-i*.071),scale=1.05-i*.085;layers.push(blob(q.x-L+Math.cos(t+i*.8)*r*.095,q.y-T+Math.sin(t+i*.9)*r*.105,r*scale*(1+sp*.25),r*scale*.75,p[i%2===0?0:3],a,.46));}
+   }
+   if(!layers.length)layers.push('linear-gradient(transparent,transparent)');
+   s.el.style.setProperty('--liquid-field',layers.join(','));
+   if(!s.el.classList.contains('liquid-live'))s.el.classList.add('liquid-live');
+ }
+ function release(s){s.el.classList.remove('liquid-live');s.el.style.removeProperty('--liquid-field');ink.delete(s.el);if(hover===s)hover=null;}
+ function releaseArt(s){s.el.style.removeProperty('--img-x');s.el.style.removeProperty('--img-y');s.el.style.removeProperty('--img-scale');art.delete(s.el);if(hoverArt===s)hoverArt=null;}
+ function stop(){for(const s of [...ink.values()])release(s);for(const s of [...art.values()])releaseArt(s);touch.clear();hover=null;hoverArt=null;if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
+ function wake(){if(!raf&&!reduced.matches&&(ink.size||art.size)){last=performance.now();raf=requestAnimationFrame(tick)}}
+ function tick(now){raf=0;if(reduced.matches||document.hidden){stop();return;}let dt=clamp(now-last,1,40);last=now;
+   // Geometry only changes on layout/scroll, not on each pointer frame.
+   if(geometryDirty){for(const s of ink.values())if(inView(s.el))measure(s);geometryDirty=false;}
+   for(const s of [...ink.values()]){if(!inView(s.el)){release(s);continue;}advance(s,dt);if(s.target===0&&s.amp<.0035&&!s.waves.length){release(s);continue;}paint(s);}
+   for(const s of [...art.values()]){if(!inView(s.el)){releaseArt(s);continue;}s.amp=approach(s.amp,s.target,dt,s.target?130:230);s.x=approach(s.x,s.target?s.tx:0,dt,115);s.y=approach(s.y,s.target?s.ty:0,dt,115);if(!s.target&&s.amp<.003&&Math.hypot(s.x,s.y)<.04){releaseArt(s);continue;}s.el.style.setProperty('--img-x',`${rnd(s.x)}px`);s.el.style.setProperty('--img-y',`${rnd(s.y)}px`);s.el.style.setProperty('--img-scale',(1.035+.055*s.amp).toFixed(4));}
+   if(ink.size||art.size)raf=requestAnimationFrame(tick);else last=0;
+ }
+ document.addEventListener('pointermove',e=>{if(reduced.matches)return;
+   if(e.pointerType==='touch'){const s=touch.get(e.pointerId);if(s){setPoint(s,e.clientX,e.clientY);wake();}return;}
+   const el=e.target.closest('[data-ink]');enter(el,e.clientX,e.clientY);artPoint(e.target.closest('.hero-art,.chapter-art'),e.clientX,e.clientY);
+ },{passive:true});
+ document.addEventListener('pointerdown',e=>{if(reduced.matches||e.button!==0)return;const el=e.target.closest('[data-ink]');if(!el)return;let s=pulse(el,e.clientX,e.clientY,e.pointerType==='touch'?.91:1);if(e.pointerType==='touch'){setPoint(s,e.clientX,e.clientY);s.target=.8;touch.set(e.pointerId,s);}else enter(el,e.clientX,e.clientY);},{passive:true});
+ const endTouch=e=>{const s=touch.get(e.pointerId);if(s){touch.delete(e.pointerId);if(hover!==s)s.target=0;wake();}};
+ window.addEventListener('pointerup',endTouch,{passive:true});window.addEventListener('pointercancel',endTouch,{passive:true});
+ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)leave()},{passive:true});document.addEventListener('pointerleave',leave);window.addEventListener('blur',leave);
+ // Scrolling fades the active ink instead of resetting it; document coordinates keep trails attached to letters.
+ window.addEventListener('scroll',()=>{leave();for(const s of touch.values())s.target=0;touch.clear();geometryDirty=true;wake();},{passive:true});
+ window.addEventListener('resize',()=>{geometryDirty=true;wake();},{passive:true});
+ document.fonts?.ready.then(()=>{geometryDirty=true;wake()});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))leave()});window.addEventListener('hashchange',leave);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});reduced.addEventListener?.('change',()=>{if(reduced.matches)stop()});
+})();
+
+</script>
+
+<script src="assets/companion/companion-bot.js"></script>
 </body>
 </html>
