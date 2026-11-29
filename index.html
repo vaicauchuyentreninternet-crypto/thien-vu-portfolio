@@ -178,7 +178,7 @@ body.booting #xl-chapter-label{opacity:0!important;visibility:hidden!important}
     <div class="boot-stage">
       <div class="boot-kicker">Nguyễn Thiên Vũ</div>
       <div class="boot-word-wrap" aria-live="polite"><span class="boot-word" id="boot-word">OBSERVE</span></div>
-      <div class="boot-sequence" id="boot-sequence">
+      <div class="boot-sequence" id="boot-sequence" aria-hidden="true">
         <span class="active">Observe</span><i></i><span>Structure</span><i></i><span>Automate</span><i></i><span>Measure</span><i></i><span>Improve</span>
       </div>
       <div class="boot-final" id="boot-final">Business Systems &amp; Automation</div>
@@ -1807,7 +1807,14 @@ setTimeout(flush,4000);var t;window.addEventListener("scroll",function(){clearTi
 </script>
 
 <style id="portfolio-editorial-pass">
-#system-boot .boot-grid,#system-boot .boot-sequence,#system-boot .boot-status{display:none}
+#system-boot .boot-sequence span,#system-boot .boot-status{display:none}
+#system-boot .boot-sequence{gap:8px}
+#system-boot .boot-sequence i{width:clamp(20px,4.2vw,42px)}
+.portrait-radar:before{inset:12.5%}
+.portrait-radar:after{inset:27%}
+@media(prefers-reduced-motion:reduce){
+ #system-boot .boot-grid,#system-boot .boot-grid:before,#system-boot .boot-sequence i:after,.portrait-radar i:first-child,.portrait-scanline{animation:none!important}
+}
 #system-boot .boot-kicker{font-family:var(--type-body,Arial,sans-serif);font-size:14px;letter-spacing:0;text-transform:none}
 #system-boot .boot-word{font-size:clamp(38px,13.2vw,174px)!important;line-height:.96;letter-spacing:-.063em;padding-block:.08em .16em}
 #system-boot .boot-word-wrap{padding-block:.07em .12em}
