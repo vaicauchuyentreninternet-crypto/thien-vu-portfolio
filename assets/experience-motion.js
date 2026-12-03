@@ -53,3 +53,32 @@
   preference.addEventListener('change', updateMotionPreference);
   updateMotionPreference();
 })();
+
+(() => {
+  const video = document.getElementById('portfolio-flight-video');
+  if (!video) return;
+
+  const section = video.closest('.portfolio-flight');
+  const experience = section.closest('[data-view]');
+  const button = section.querySelector('.portfolio-flight-button');
+  const error = section.querySelector('.portfolio-flight-error');
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    error.hidden = true;
+    if (video.error) video.load();
+    video.currentTime = 0;
+    video.play().catch(playbackError => {
+      if (playbackError.name !== 'AbortError') error.hidden = false;
+    });
+  });
+  video.addEventListener('playing', () => {
+    button.textContent = 'Replay fly-over';
+    error.hidden = true;
+  });
+  video.addEventListener('error', () => { error.hidden = false; });
+
+  new MutationObserver(() => {
+    if (experience.hidden) video.pause();
+  }).observe(experience, { attributes: true, attributeFilter: ['hidden'] });
+})();

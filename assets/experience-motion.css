@@ -68,3 +68,63 @@
   from { transform: scaleX(.08); opacity: 1; }
   to { transform: scaleX(1); opacity: 0; }
 }
+
+.portfolio-flight {
+  margin-block: clamp(40px, 6vw, 100px);
+  padding-bottom: clamp(10px, 1.5vw, 20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.portfolio-flight-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: clamp(12px, 2vw, 20px);
+}
+
+.portfolio-flight h2 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 52px);
+  line-height: 1;
+}
+
+.portfolio-flight-button {
+  min-height: 44px;
+  padding: 8px 17px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.portfolio-flight-button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.portfolio-flight-button:focus-visible,
+.portfolio-flight video:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portfolio-flight video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #17131a;
+}
+
+.portfolio-flight-error {
+  margin: 12px 0 0;
+}
+
+.portfolio-flight-error a {
+  text-decoration: underline;
+}

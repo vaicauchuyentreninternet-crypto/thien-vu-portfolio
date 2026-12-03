@@ -782,6 +782,21 @@ body.booting #xl-chapter-label{opacity:0!important;visibility:hidden!important}
       </div>
     </section>
 
+<section class="shell portfolio-flight" aria-labelledby="portfolio-flight-title">
+  <div class="portfolio-flight-header">
+    <h2 id="portfolio-flight-title">Portfolio Flight</h2>
+    <button class="portfolio-flight-button" type="button" aria-controls="portfolio-flight-video" hidden>Play fly-over</button>
+  </div>
+  <video id="portfolio-flight-video" controls playsinline preload="none" width="1920" height="1080"
+    aria-labelledby="portfolio-flight-title" poster="assets/portfolio-flight-poster.webp"
+    src="assets/portfolio-flight.mp4">
+    <a href="assets/portfolio-flight.mp4">Download the fly-over</a>
+  </video>
+  <p class="portfolio-flight-error" role="status" hidden>
+    Playback is unavailable. <a href="assets/portfolio-flight.mp4">Download the MP4</a>.
+  </p>
+</section>
+
 <details class="shell portfolio-evidence" id="live-build">
   <summary><span><strong>See how the email handler checks consent</strong><span>A Node.js example for the registration flow: reject incomplete requests before handing them to the mailer.</span></span><span class="evidence-toggle" aria-hidden="true"></span></summary>
   <section class="section code-lab-section">
